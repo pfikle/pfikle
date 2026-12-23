@@ -1,0 +1,30 @@
+# Changelog
+
+Notable changes to pfikle. pfikle is a modified version of [Urik](https://github.com/urikdev/Urik); this file starts where pfikle diverges from it. Urik's own release history is in its [releases](https://github.com/urikdev/Urik/releases) and in this repository's git history up to the `urik-base` tag.
+
+pfikle release tags will use the prefix `pfikle-v` (for example `pfikle-v0.1.0-alpha`) so they cannot be confused with Urik's `v0.x` and `0.x-beta` tags, which are kept as history.
+
+## Unreleased
+
+Divergence point: Urik commit [`d096280`](https://github.com/urikdev/Urik/commit/d096280c7e0d8b86d3b31e4ca433f44681b5c024) ("Update readme (#858)"), tagged `urik-base`. Urik's version at that point was `0.23.1-beta` (versionCode 64).
+
+### Fixed
+
+- **Inline password-manager suggestions never appeared, or could not be tapped** (2026-07-20, `27f6660`). Suggestion views were inflated at a fixed 150×40 dp, which ignored each suggestion's `InlinePresentationSpec` size limits and made inflation fail silently; they were also added with `WRAP_CONTENT`, which collapsed them to zero width because their content is drawn by another process. Sizes are now clamped to each spec, and views get explicit layout parameters. Also submitted to Urik as pull request #850.
+- **Multi-second typing freezes on long or fast-typed words** (2026-08-01, `baa56cc`). Suggestion requests piled up and each ran a full fuzzy dictionary search. The debounce is now 150 ms (was 10 ms), the search checks for cancellation every 512 nodes so superseded searches stop, and a redundant second "fat-finger" search was removed. Worst-case suggestion time in testing fell from 7,751 ms to 422 ms. Also submitted to Urik as pull request #854.
+- **Crash when re-adding suggestion-bar indicator views after the bar was rebuilt** (2026-11-04, `05172c5`).
+- **Password-manager autofill strip did not come back after a field was emptied** (2026-11-04, `a76d306`). After typing in a field and deleting everything, the strip stayed hidden. It now returns when the field is empty again.
+
+### Added
+
+- **Diagnostic typing recorder for development** (2026-11-04, `e209219`; release stub committed 2026-12-15, `958e6be`). A separate `diagnostic` build type can record keyboard input events to a local file for debugging. It is off by default, skips secure fields, switches itself off after 4 hours, and is absent from `debug` and `release` builds; `scripts/verify-no-recorder.sh` checks every release APK in CI. See the README.
+
+### Documentation
+
+- New README, NOTICE (licence, modification notice, third-party attributions) and this changelog. Verbatim third-party licence texts added under `third_party/licenses/`.
+- Corrected the licence of the Japanese conversion data: Mozc's dictionary data is under the IPAdic/NAIST and ICOT terms, not Mozc's BSD licence, and those terms must accompany every copy.
+- CONTRIBUTING, SECURITY and PRIVACY updated for pfikle.
+
+### Not changed yet
+
+- The app name, icon, application ID (`com.urik.keyboard`) and in-app links still belong to Urik. They change before the first release.

@@ -1,11 +1,12 @@
 # Privacy Policy
 
-**Effective Date:** October 18, 2025
-**Last Updated:** March 18, 2026
+**Last Updated:** December 23, 2026
+
+This policy is adapted from Urik's privacy policy (effective October 18, 2025; last updated March 18, 2026). pfikle is a modified version of Urik and has not changed how the keyboard collects or stores data in builds released to users. (A developer-only `diagnostic` build can record typing events locally for debugging; it is never released, and its recorder is absent from release builds. See the README.) A full privacy review of pfikle is planned before its first release.
 
 ## Introduction
 
-Urik is a privacy-first keyboard for Android. This privacy policy explains what data we collect, how we use it, and your rights regarding your personal information.
+pfikle is a privacy-first keyboard for Android. This privacy policy explains what data we collect, how we use it, and your rights regarding your personal information.
 
 **Core Privacy Principles:**
 - All processing happens on your device
@@ -14,13 +15,13 @@ Urik is a privacy-first keyboard for Android. This privacy policy explains what 
 - No third-party tracking
 - You own and control your data
 
-## Data Controller
+## Who We Are
 
-**Urik Development**  
-Email: hello@urik.io
-GitHub: https://github.com/urikdev/Urik
+pfikle is an independently maintained open-source project: https://github.com/pfikle/pfikle. It is not affiliated with or endorsed by the Urik developers.
 
-For privacy inquiries, contact us at the email above.
+The pfikle project does not receive any of your data. Everything described below stays on your device, under your control.
+
+**Note for pre-release builds:** until pfikle is rebranded, the app still shows the name "Urik" and uses Urik's application ID. Settings paths below are the same.
 
 ## Data We Collect
 
@@ -293,7 +294,7 @@ Your learned words are protected by:
 
 ### Network Isolation
 
-The Urik keyboard has **no INTERNET permission**. It is technically impossible for the keyboard to transmit data over the network, even if compromised.
+The keyboard has **no INTERNET permission**, so Android does not let it open network connections. This removes the most direct way data could leave your device. It is not on its own a complete guarantee, which is why the source code is public for anyone to audit.
 
 ### Secure Field Detection
 
@@ -354,7 +355,7 @@ Number-only fields (e.g., OTP codes, calculators) use a direct-commit mode that 
 - **Retention:** Caches are subject to LRU eviction when size limits are reached and are fully cleared when the keyboard service stops.
 
 ### On Uninstall
-When you uninstall Urik, Android automatically deletes:
+When you uninstall pfikle, Android automatically deletes:
 - All learned words (encrypted database)
 - All word frequency data (encrypted database)
 - All bigram prediction data (encrypted database)
@@ -412,7 +413,7 @@ You have the right to:
 6. **Lodge a Complaint**
     - EU residents: Contact your national data protection authority
     - Canadian residents: Contact the Office of the Privacy Commissioner of Canada
-    - Contact us first: hello@urik.io
+    - Contact us first: open an issue at https://github.com/pfikle/pfikle/issues
 
 ### Rights Under CCPA (California)
 
@@ -425,7 +426,7 @@ California residents have the right to:
 
 ### Exercising Your Rights
 
-Most privacy rights can be exercised directly in the app via Settings → Privacy & Data. For requests that cannot be fulfilled through the app, email hello@urik.io.
+Most privacy rights can be exercised directly in the app via Settings → Privacy & Data. Because pfikle holds no data about you, there is nothing for the project to look up or delete on your behalf. For questions, open an issue at https://github.com/pfikle/pfikle/issues.
 
 ## Third-Party Data and Services
 
@@ -449,9 +450,17 @@ The keyboard uses multilingual emoji keyword annotations from the **Unicode CLDR
 - **Modifications:** Extracted emoji annotations, converted to searchable JSON format
 - **Privacy:** Emoji annotation data is bundled in the app. No external requests are made.
 
+### Japanese Conversion Data
+
+Kana-to-kanji conversion uses dictionary data from the open-source **Mozc** dictionary, which is based on IPAdic.
+
+- **Source:** [Mozc](https://github.com/google/mozc)
+- **License:** IPAdic/NAIST and ICOT terms; see NOTICE and `third_party/licenses/mozc-LICENSE.txt`
+- **Privacy:** Bundled in the app. No external requests are made.
+
 ### No Other Third Parties
 
-Urik does not integrate with or share data with:
+pfikle does not integrate with or share data with:
 - Analytics services (e.g., Google Analytics, Firebase Analytics)
 - Crash reporting services (e.g., Crashlytics)
 - Advertising networks
@@ -463,7 +472,7 @@ All dependencies are open-source libraries for local processing only.
 
 ## Children's Privacy
 
-Urik does not knowingly collect personal information from children under 13 years of age. The keyboard is not specifically designed for children, but it is safe for all ages because:
+pfikle does not knowingly collect personal information from children under 13 years of age. The keyboard is not specifically designed for children, but it is safe for all ages because:
 
 - No data is transmitted off-device
 - No account creation required
@@ -484,7 +493,7 @@ We may update this privacy policy from time to time to reflect changes in:
 - Notification in app release notes on GitHub
 - For material changes: In-app notification on first launch after update
 
-**Your Continued Use:** By continuing to use Urik after changes take effect, you accept the updated privacy policy.
+**Your Continued Use:** By continuing to use pfikle after changes take effect, you accept the updated privacy policy.
 
 **Version History:** All versions of this privacy policy are available in the GitHub repository commit history.
 
@@ -494,9 +503,9 @@ All data processing occurs locally on your device. No data is transmitted to ext
 
 ## Open Source and Transparency
 
-Urik is open-source software. You can review the complete source code, including all data collection and processing logic, at:
+pfikle is open-source software. You can review the complete source code, including all data collection and processing logic, at:
 
-**https://github.com/urikdev/Urik**
+**https://github.com/pfikle/pfikle**
 
 We encourage security researchers and privacy advocates to audit the code and report any concerns.
 
@@ -517,8 +526,8 @@ You can withdraw consent at any time by disabling clipboard monitoring, disablin
 
 For privacy questions, data requests, or concerns:
 
-**Email:** hello@urik.io
-**GitHub Issues:** https://github.com/urikdev/Urik/issues
+**GitHub Issues:** https://github.com/pfikle/pfikle/issues
+**Security problems:** report privately as described in [SECURITY.md](SECURITY.md)
 
 We will respond to privacy inquiries within 30 days.
 

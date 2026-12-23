@@ -1,59 +1,44 @@
-# Security Policy
+# Security policy
 
-## Supported Versions
+## Supported versions
 
-We support only the latest release. F-Droid users: note that F-Droid releases may lag by days or weeks — for critical fixes, download directly from [GitHub Releases](https://github.com/urikdev/Urik/releases).
+pfikle has not published a release yet. Once it does, only the latest release is supported.
 
-| Version                    | Supported          |
-|----------------------------|--------------------|
-| Latest (GitHub Releases)   | :white_check_mark: |
-| Latest (F-Droid)           | :white_check_mark: |
-| Older versions             | :x:                |
+Urik releases, and builds installed as `com.urik.keyboard` from Urik's GitHub or F-Droid, are not maintained by pfikle. Report issues in them to the Urik project.
 
-## Reporting a Vulnerability
+## Reporting a vulnerability
 
-**Please do NOT open public issues for security vulnerabilities.**
+**Please don't open a public issue for a security problem.**
 
-Contact: **hello@urik.io**
+Report it privately through GitHub: on the [pfikle repository](https://github.com/pfikle/pfikle), open the **Security** tab and choose **Report a vulnerability**.
 
-**Include in your report:**
-- Description of the vulnerability
+Please include:
+
+- What the problem is and what it could expose
 - Steps to reproduce
-- Potential impact (privacy, data exposure, etc.)
-- Affected versions (if known)
-- Suggested fix (optional)
+- The version or commit affected, and your Android version
+- A suggested fix, if you have one
 
-**Response timeline:**
-- Initial acknowledgment: Within 48 hours
-- Status update: Within 7 days
-- Fix deployment: Varies by severity (critical issues prioritized)
+pfikle is maintained by volunteers. We aim to acknowledge reports within 7 days and will keep you updated while we work on a fix. We're happy to credit you in the release notes if you'd like.
 
-**What happens after you report:**
-1. We'll confirm receipt and assess severity
-2. We'll develop and test a fix
-3. We'll publish a patched release via GitHub Releases and F-Droid
+Never include real passwords or other real personal data in a report. Use made-up test data.
 
-## Security Scope
+## Scope
 
-Urik is a privacy-first keyboard with:
-- Zero network activity
-- Local-only data storage (SQLCipher encrypted)
-- No analytics or telemetry
-- No cloud sync
+pfikle's design goals are: no network access, local encrypted storage (SQLCipher), no analytics or telemetry, and no cloud sync.
 
-**In scope:**
-- Input handling vulnerabilities
-- Data leakage (logs, IPC, broadcasts)
-- Encryption implementation issues
-- Privilege escalation
-- Dependency vulnerabilities
+**In scope**
 
-**Out of scope:**
-- Attacks requiring full filesystem access on a physically compromised device (e.g., rooted device with direct DB access)
-- Social engineering attacks
-- Issues in upstream dependencies (report to maintainers)
-- Theoretical attacks without practical exploit
+- Typed text leaking anywhere other than the app being typed into: logs, files, IPC, broadcasts, backups or the clipboard
+- Secure-field handling: anything learned, cached or recorded from password fields
+- Weaknesses in how local data is encrypted
+- Exported components or permissions that other apps could abuse
+- Any network-capable code or dependency
+- Any path by which the diagnostic recorder could end up in a release build
 
-## Recognition
+**Out of scope**
 
-We appreciate security researchers who follow responsible disclosure. We're happy to credit you in release notes (if you wish to be named).
+- Attacks that need full file-system access on an already compromised or rooted device
+- Social engineering
+- Bugs in third-party libraries that pfikle uses correctly (please report those upstream; tell us too if pfikle is affected)
+- What the app you type into does with the text you give it

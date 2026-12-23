@@ -10,7 +10,7 @@ Urik releases, and builds installed as `com.urik.keyboard` from Urik's GitHub or
 
 **Please don't open a public issue for a security problem.**
 
-Report it privately through GitHub: on the [pfikle repository](https://github.com/pfikle/pfikle), open the **Security** tab and choose **Report a vulnerability**.
+Report it privately by email to **admin@pfikle.org**.
 
 Please include:
 

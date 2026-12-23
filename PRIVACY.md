@@ -413,7 +413,7 @@ You have the right to:
 6. **Lodge a Complaint**
     - EU residents: Contact your national data protection authority
     - Canadian residents: Contact the Office of the Privacy Commissioner of Canada
-    - Contact us first: open an issue at https://github.com/pfikle/pfikle/issues
+    - Contact us first: admin@pfikle.org
 
 ### Rights Under CCPA (California)
 
@@ -426,7 +426,7 @@ California residents have the right to:
 
 ### Exercising Your Rights
 
-Most privacy rights can be exercised directly in the app via Settings → Privacy & Data. Because pfikle holds no data about you, there is nothing for the project to look up or delete on your behalf. For questions, open an issue at https://github.com/pfikle/pfikle/issues.
+Most privacy rights can be exercised directly in the app via Settings → Privacy & Data. Because pfikle holds no data about you, there is nothing for the project to look up or delete on your behalf. For questions, email admin@pfikle.org.
 
 ## Third-Party Data and Services
 
@@ -526,6 +526,7 @@ You can withdraw consent at any time by disabling clipboard monitoring, disablin
 
 For privacy questions, data requests, or concerns:
 
+**Email:** admin@pfikle.org
 **GitHub Issues:** https://github.com/pfikle/pfikle/issues
 **Security problems:** report privately as described in [SECURITY.md](SECURITY.md)
 

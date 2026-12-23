@@ -139,7 +139,10 @@ class AboutActivity : AppCompatActivity() {
             ${getString(R.string.about_version)}: $versionName ($versionCode)
 
             ${getString(R.string.about_copyright)}
+            ${getString(R.string.about_modification_notice)}
             ${getString(R.string.about_license)}
+
+            ${getString(R.string.about_warranty_notice)}
 
             ${getString(R.string.about_source_code)}
             https://github.com/urikdev/Urik

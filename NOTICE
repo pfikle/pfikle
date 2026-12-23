@@ -1,0 +1,94 @@
+pfikle. (Privacy Focused Input Keyboard: Local Engine)
+https://github.com/pfikle/pfikle
+
+pfikle is a modified version of Urik, a privacy-focused Android keyboard.
+pfikle is independently maintained. It is not affiliated with or endorsed by
+the Urik developers.
+
+Original work:  Urik, https://github.com/urikdev/Urik
+                Copyright (C) 2025 Urik Development
+                and the Urik contributors recorded in the git history
+Modifications:  Copyright (C) 2026 pfikle contributors
+
+Licence
+-------
+pfikle is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License as published by the Free Software
+Foundation, version 3 of the License (GPL-3.0-only). The full text is in the
+LICENSE file.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+Urik is distributed under GPL version 3 and its notices offer no "or any later
+version" option. pfikle keeps that: version 3 only.
+
+Notice of modification (GPLv3 section 5(a))
+-------------------------------------------
+pfikle diverges from Urik at commit
+d096280c7e0d8b86d3b31e4ca433f44681b5c024 ("Update readme (#858)", tagged
+urik-base in this repository). Every commit after that point is a pfikle
+modification; the earliest is dated 2026-07-20. CHANGELOG.md summarises the
+changes, and the git history records who made each one and when.
+
+Urik's source history, authorship and copyright notices are kept unchanged.
+
+Third-party material distributed in the app
+-------------------------------------------
+Verbatim licence texts are in third_party/licenses/.
+
+1. Word frequency data: FrequencyWords
+   Files:    app/src/main/assets/dictionaries/*.urik
+   Source:   https://github.com/hermitdave/FrequencyWords by Hermit Dave,
+             derived from the OpenSubtitles corpus (http://opus.nlpl.eu/)
+   Licence:  Creative Commons Attribution-ShareAlike 4.0 International
+             https://creativecommons.org/licenses/by-sa/4.0/legalcode
+   Changes:  Urik kept the most frequent words for each language and compiled
+             them into its binary URIK dictionary format.
+
+2. Japanese kana-to-kanji data: Mozc open-source dictionary
+   File:     app/src/main/assets/dictionaries/ja_readings.txt
+   Source:   https://github.com/google/mozc (src/data/dictionary_oss)
+   Licence:  The Mozc dictionary data is based on IPAdic:
+             Copyright 2000, 2001, 2002, 2003 Nara Institute of Science and
+             Technology. All Rights Reserved. A large portion of the entries
+             originate from ICOT Free Software. Named entities come from the
+             Okinawa dictionary (public domain). The IPAdic and ICOT terms,
+             including their NO WARRANTY provisions, must accompany every
+             copy; they are reproduced in full in
+             third_party/licenses/mozc-LICENSE.txt.
+             Mozc itself: Copyright 2010-2018, Google Inc., BSD 3-Clause
+             (same file).
+   Changes:  Urik extracted reading/surface/frequency triples, converted cost
+             values to frequency scores and removed single-character hiragana
+             entries.
+
+3. Emoji keyword annotations: Unicode CLDR
+   Files:    app/src/main/assets/emoji/*.json
+   Source:   https://github.com/unicode-org/cldr-json
+             Copyright (C) 1991-2026 Unicode, Inc.
+   Licence:  Unicode License v3 (third_party/licenses/Unicode-License-v3.txt)
+   Changes:  Urik extracted the emoji annotations and converted them to a
+             searchable JSON format.
+
+4. SQLCipher for Android (net.zetetic:sqlcipher-android), including the
+   native library libsqlcipher.so
+   Source:   https://github.com/sqlcipher/sqlcipher-android
+             Copyright (c) 2008-2023, ZETETIC LLC
+   Licence:  BSD 3-Clause style
+             (third_party/licenses/sqlcipher-android-LICENSE.txt)
+   Includes: SQLite (public domain) and LibTomCrypt (public domain)
+
+5. Material Symbols icons (vector drawables such as *_48px.xml)
+   Source:   https://github.com/google/material-design-icons, Google LLC
+   Licence:  Apache License 2.0 (third_party/licenses/Apache-2.0.txt)
+
+6. Libraries under the Apache License 2.0
+   AndroidX (AppCompat, Autofill, Biometric, Core, DataStore, Emoji2 Emoji
+   Picker, Lifecycle, Preference, Room, SQLite, Window), Material Components
+   for Android, Dagger Hilt, the Kotlin standard library, kotlinx.coroutines
+   and kotlinx.serialization (third_party/licenses/Apache-2.0.txt).
+
+Build-time and test-only tools (Gradle, the Android Gradle Plugin, ktlint,
+detekt, Kover, JUnit, Mockito, Robolectric) are not distributed in the app.

@@ -145,30 +145,26 @@ class AboutActivity : AppCompatActivity() {
             ${getString(R.string.about_warranty_notice)}
 
             ${getString(R.string.about_source_code)}
-            https://github.com/urikdev/Urik
+            https://github.com/pfikle/pfikle
 
             ${getString(R.string.about_release_notes)}
-            https://github.com/urikdev/Urik/releases
+            https://github.com/pfikle/pfikle/releases
 
             ${getString(R.string.about_report_bug)}
-            https://github.com/urikdev/Urik/issues
+            https://github.com/pfikle/pfikle/issues
 
             ${getString(R.string.about_privacy_policy)}
-            https://github.com/urikdev/Urik/blob/main/PRIVACY.md
-
-            ${getString(R.string.about_support)}
-            https://buymeacoffee.com/urikdevelopment
+            https://github.com/pfikle/pfikle/blob/main/PRIVACY.md
             """.trimIndent()
 
         val spannable = SpannableString(text)
 
         val links =
             listOf(
-                "https://github.com/urikdev/Urik",
-                "https://github.com/urikdev/Urik/releases",
-                "https://github.com/urikdev/Urik/issues",
-                "https://github.com/urikdev/Urik/blob/main/PRIVACY.md",
-                "https://buymeacoffee.com/urikdevelopment"
+                "https://github.com/pfikle/pfikle",
+                "https://github.com/pfikle/pfikle/releases",
+                "https://github.com/pfikle/pfikle/issues",
+                "https://github.com/pfikle/pfikle/blob/main/PRIVACY.md"
             )
 
         links.forEach { url ->

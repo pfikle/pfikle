@@ -121,7 +121,6 @@ Without signing configured, the release APK is unsigned (`app-release-unsigned.a
 
 ## Known limitations
 
-- The app icon is still Urik's until pfikle's own artwork is ready.
 - No pfikle releases, signing key or F-Droid listing yet.
 - Store descriptions exist in English only.
 - Internal names that users don't see (the Kotlin package `com.urik.keyboard`, the `.urik` dictionary format) are kept from Urik.

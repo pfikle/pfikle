@@ -15,8 +15,8 @@ pfikle is a privacy-focused Android keyboard with swipe typing, spell checking, 
 
 pfikle is **pre-release**. There are no pfikle releases yet; the first will be labelled alpha. Until then:
 
-- The app still shows the name **Urik** and uses the application ID **`com.urik.keyboard`**. Both change before the first release.
-- Because of that shared ID, a pfikle build installed today **replaces an installed Urik** and cannot run alongside it.
+- pfikle's application ID is **`org.pfikle.keyboard`**. It installs alongside Urik (`com.urik.keyboard`) and appears separately in Android's keyboard list.
+- pfikle does not take over Urik's data. To bring your learned words or settings across, use Export in Urik (Settings → Privacy & Data) and Import in pfikle.
 - Releases published by Urik are Urik's, not pfikle's.
 
 ## Principles
@@ -121,9 +121,10 @@ Without signing configured, the release APK is unsigned (`app-release-unsigned.a
 
 ## Known limitations
 
-- Not yet rebranded: app name, icon, application ID and in-app links still point to Urik.
+- The app icon is still Urik's until pfikle's own artwork is ready.
 - No pfikle releases, signing key or F-Droid listing yet.
-- Some inherited documents (store descriptions, issue templates) still describe Urik.
+- Store descriptions exist in English only.
+- Internal names that users don't see (the Kotlin package `com.urik.keyboard`, the `.urik` dictionary format) are kept from Urik.
 
 ## Contributing and security
 

@@ -26,6 +26,11 @@ Divergence point: Urik commit [`d096280`](https://github.com/urikdev/Urik/commit
 - Corrected the licence of the Japanese conversion data: Mozc's dictionary data is under the IPAdic/NAIST and ICOT terms, not Mozc's BSD licence, and those terms must accompany every copy.
 - CONTRIBUTING, SECURITY and PRIVACY updated for pfikle.
 
+### Changed
+
+- **New identity: pfikle.** (2026-12-23). The application ID is now `org.pfikle.keyboard`, so pfikle installs alongside Urik with its own separate data; nothing is migrated automatically. The launcher and keyboard-picker name is "pfikle." in every language. About links point to pfikle; Urik's donation link is removed. Exported files are named `pfikle_dictionary_*.json` and `pfikle_settings_*.json`; the format is unchanged, so files exported from Urik can be imported. Versioning restarts at `0.1.0-alpha` (versionCode 1). Release tags use the `pfikle-v` prefix.
+- Store metadata rewritten for pfikle (English only); Urik's translated descriptions and images removed.
+
 ### Not changed yet
 
-- The app name, icon, application ID (`com.urik.keyboard`) and in-app links still belong to Urik. They change before the first release.
+- The app icon is still Urik's until pfikle's own artwork is ready.

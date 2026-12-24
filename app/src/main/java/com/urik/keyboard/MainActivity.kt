@@ -103,7 +103,7 @@ class MainActivity : AppCompatActivity() {
 
         val logo =
             ImageView(context).apply {
-                setImageResource(R.mipmap.ic_launcher_round)
+                setImageResource(R.mipmap.pfikle_launcher_round)
                 layoutParams =
                     LinearLayout
                         .LayoutParams(

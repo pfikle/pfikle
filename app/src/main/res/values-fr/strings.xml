@@ -1,6 +1,4 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="ime_name">Urik Keyboard</string>
-    <string name="ime_label">Urik Keyboard</string>
     <string name="ime_description">Saisie par glissement, vérification orthographique et prise en charge multilingue sans compromettre votre confidentialité. Pas de télémétrie. Pas de collecte de données. Tout reste sur votre appareil.</string>
 
     <!-- Settings -->
@@ -330,7 +328,7 @@
     <string name="clipboard_panel_empty">Pas d\'historique du presse-papiers</string>
     <string name="clipboard_panel_delete_all">Supprimer tout</string>
     <string name="clipboard_panel_delete_all_confirm">Supprimer tous les éléments non épinglés du presse-papiers ?</string>
-    <string name="clipboard_consent_message">Urik peut lire et stocker indéfiniment le contenu du presse-papiers. Si vous ne le souhaitez pas, rendez-vous dans les paramètres et désactivez l\'historique du presse-papiers.</string>
+    <string name="clipboard_consent_message">pfikle peut lire et stocker indéfiniment le contenu du presse-papiers. Si vous ne le souhaitez pas, rendez-vous dans les paramètres et désactivez l\'historique du presse-papiers.</string>
     <string name="clipboard_panel_close">Fermer le presse-papier</string>
 
     <!-- Clipboard Accessibility -->

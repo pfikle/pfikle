@@ -1,6 +1,4 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="ime_name" translatable="false">Urik</string>
-    <string name="ime_label">Teclado Urik</string>
     <string name="ime_description">Escrita por deslizamento, corretor ortográfico e compatibilidade multilíngue sem comprometer a sua privacidade. Sem telemetria. Sem recolha de dados. Tudo permanece no seu dispositivo.</string>
 
     <!-- Settings -->
@@ -307,7 +305,7 @@
     <string name="clipboard_panel_delete_all_confirm">Remover todos os itens não fixados da área de transferência?</string>
 
     <!-- Clipboard Accessibility -->
-    <string name="clipboard_consent_message">O Urik pode ler e armazenar o conteúdo da área de transferência indefinidamente. Se não desejar, vá às configurações e desative o histórico da área de transferência.</string>
+    <string name="clipboard_consent_message">O pfikle pode ler e armazenar o conteúdo da área de transferência indefinidamente. Se não desejar, vá às configurações e desative o histórico da área de transferência.</string>
     <string name="clipboard_panel_close">Fechar área de transferência</string>
     <string name="clipboard_item_description">Item da área de transferência: %1$s</string>
     <string name="clipboard_item_pin">Fixar item da área de transferência</string>

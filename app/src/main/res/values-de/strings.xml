@@ -1,5 +1,4 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="ime_label">Urik Tastatur</string>
     <string name="ime_description">Wischgesten-Eingabe, Rechtschreibprüfung und Mehrsprachigkeit ohne deine Privatsphäre zu verletzen. Keine Telemetrie. Alles bleibt auf deinem Gerät.</string>
 
     <!-- Settings -->
@@ -306,7 +305,7 @@
     <string name="clipboard_panel_delete_all_confirm">Alle nicht angehefteten Zwischenablage-Elemente löschen?</string>
 
     <!-- Clipboard Accessibility -->
-    <string name="clipboard_consent_message">Urik kann Inhalte der Zwischenablage unbegrenzt lesen und speichern. Wenn Sie dies nicht wünschen, deaktivieren Sie den Verlauf der Zwischenablage in den Einstellungen.</string>
+    <string name="clipboard_consent_message">pfikle kann Inhalte der Zwischenablage unbegrenzt lesen und speichern. Wenn Sie dies nicht wünschen, deaktivieren Sie den Verlauf der Zwischenablage in den Einstellungen.</string>
     <string name="clipboard_panel_close">Zwischenablage schließen</string>
     <string name="clipboard_item_description">Zwischenablage-Element: %1$s</string>
     <string name="clipboard_item_pin">Zwischenablage-Element anheften</string>

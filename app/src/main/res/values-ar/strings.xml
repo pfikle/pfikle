@@ -1,6 +1,4 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="ime_name">لوحة مفاتيح أوريك</string>
-    <string name="ime_label">لوحة مفاتيح أوريك</string>
     <string name="ime_description">كتابة بالتمرير، وتصحيح الكلمات، ودعم لغات متعددة دون التعدي على خصوصيتك. لا يجمع البيانات خارج جهازك، جميع البيانات تبقى داخل جهازك.</string>
 
     <!-- Settings -->
@@ -327,7 +325,7 @@
     <string name="clipboard_panel_empty">الحافظة خالية</string>
     <string name="clipboard_panel_delete_all">حذف الجميع</string>
     <string name="clipboard_panel_delete_all_confirm">إحذف جميع محتويات الحافظة الغير مثبتة؟</string>
-    <string name="clipboard_consent_message">يستطيع أوريك من قراءة وحفظ محتويات الحافظة إلى الأبد. إذا كنت لا ترغب ذلك، يمكنك تعطيل المِيزة في الإعدادات.</string>
+    <string name="clipboard_consent_message">يستطيع pfikle من قراءة وحفظ محتويات الحافظة إلى الأبد. إذا كنت لا ترغب ذلك، يمكنك تعطيل المِيزة في الإعدادات.</string>
     <string name="clipboard_panel_close">إغلاق الحافظة</string>
 
     <!-- Clipboard Accessibility -->

@@ -1,52 +1,24 @@
-Privacy-focused Android keyboard with swipe typing, custom layouts, and password manager support. No tracking, 100% on-device, and fully open source.
+pfikle. (Privacy Focused Input Keyboard: Local Engine, pronounced "fickle") is a privacy-focused keyboard with swipe typing, spell checking, multilingual layouts and password-manager autofill support. It has no network permission, no telemetry and no accounts. Everything happens on your device.
 
-## Features
+<i>Your words. Your device. Period.</i>
 
-**Input**
-- Swipe typing with geometric path matching and vertex detection
-- One-handed and split modes with coordinate transformation
-- Adaptive layout for tablets and foldables
-- Long-press for character variations and custom key mapping
-- Long-press comma key to switch keyboards (IME picker)
-- Spacebar swipe for cursor control
-- Backspace swipe to delete previous word
-- Optional number row
-- QWERTZ, AZERTY, Dvorak, Colemak, Workman, Bds and Hcesar layouts
-- Hardware keyboard detection
+<b>Typing</b>
+• Swipe typing, one-handed and split modes, adaptive layout for tablets and foldables
+• Long-press for accented characters and your own symbols
+• Spacebar swipe to move the cursor; backspace swipe to delete a word
+• QWERTY, QWERTZ, AZERTY, Dvorak, Colemak, Workman, BDS and HCESAR layouts
 
-**Intelligence**
-- Local bigram model for next-word prediction
-- On-device spell checking using URIK (Ultra-compressed Ranked Input Korpus) — a custom binary dictionary format with Levenshtein automaton traversal
-- Autocorrect with configurable pause-on-misspell; skips URLs, emails, and punctuation
-- Word learning with encrypted SQLCipher database
-- User-specific word frequency tracking
-- 19 supported languages with dedicated language toggle button
-- Merged dictionaries mode for multilingual typing sessions
-- Emoji search with keyword support
+<b>Language</b>
+• 19 languages, with a language key and a mode that merges dictionaries for multilingual typing
+• On-device spell checking, autocorrect and next-word prediction
+• Learns your words in an encrypted local database
+• Japanese kana-to-kanji conversion and emoji search
 
-**Integration**
-- Inline autofill support for password managers (Android 11+)
-- Clipboard history with encrypted storage
+<b>Privacy</b>
+• No INTERNET permission, no analytics, no ads, no accounts
+• Encrypted local storage (SQLCipher, key in the Android Keystore)
+• Nothing is learned, suggested or cached in password fields
+• Password managers work through Android's own inline autofill (Android 11+)
 
-**Customization**
-- 15+ built-in themes with favorites and Material You dynamic theming (Android 12+)
-- Custom long-press symbol and key assignments
-- Haptic feedback strength slider
-- Auto-capitalization toggle
-- Configurable key size, key label size, spacebar size, and cursor speed
-- Manage learned words: browse, search, and delete entries
-- WCAG AA contrast and TalkBack support
-
-**Privacy**
-- No telemetry, analytics, or network permissions
-- Local on-device processing
-- Encrypted local storage for user data (AES-256 + Android Keystore)
-- Biometric authentication for accessing learned words
-- Dictionary export and import for backup or migration
-- Bigram predictions and word frequencies remain local-only (not exported)
-
-## Privacy
-
-All processing happens on-device. No data leaves your phone. User dictionary and learned words are stored in an encrypted local database.
-
-We answer to our users, not investors. 
+<b>Open source</b>
+pfikle is free software under the GNU GPL version 3. It is an independent fork of Urik; it is not affiliated with or endorsed by the Urik developers, and Urik's copyright notices and history are preserved.

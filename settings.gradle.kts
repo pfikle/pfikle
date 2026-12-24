@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Urik"
+rootProject.name = "pfikle"
 include(":app")

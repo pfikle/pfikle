@@ -134,6 +134,8 @@ Without signing configured, the release APK is unsigned (`app-release-unsigned.a
 
 pfikle is free software under the **GNU General Public License, version 3 only** (GPL-3.0-only); see [LICENSE](LICENSE). It is a modified version of Urik, Copyright © 2025 Urik Development and contributors. [NOTICE](NOTICE) records the modification notice, the divergence commit and every bundled third-party component.
 
+The pfikle. launcher icon is Copyright © 2026 pfikle contributors and is also licensed GPL-3.0-only.
+
 ### Data and libraries from others
 
 | What | From | Licence |

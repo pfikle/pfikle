@@ -136,7 +136,7 @@ class AboutActivity : AppCompatActivity() {
 
         val text =
             """
-            ${getString(R.string.about_version)}: $versionName ($versionCode)
+            ${getString(R.string.about_version)}: ${getString(R.string.app_name)} $versionName ($versionCode)
 
             ${getString(R.string.about_pfikle_copyright)}
             ${getString(R.string.about_modification_notice)}

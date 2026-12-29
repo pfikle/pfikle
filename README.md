@@ -1,129 +1,148 @@
-# Urik
+# pfikle.
 
-> ## ⚠️ Indefinite Hiatus
->
->Development is paused. Google's Android Developer Verification mandate runs directly against why this project existed, and maintaining it isn't something we're willing to do.
+**Privacy Focused Input Keyboard: Local Engine** (pronounced "fickle")
 
-Learn more and push back at [keepandroidopen.org](https://keepandroidopen.org/)
+*Your words. Your device. Period.*
 
-Existing releases remain available for as long as they keep working.
+[![CI](https://github.com/pfikle/pfikle/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pfikle/pfikle/actions/workflows/ci.yml)
+[![License: GPL-3.0-only](https://img.shields.io/badge/License-GPL--3.0--only-blue.svg)](LICENSE)
 
+pfikle is a privacy-focused Android keyboard with swipe typing, spell checking, multilingual layouts and password-manager autofill support. It has no network permission, no telemetry and no accounts, and it works entirely on your device.
 
-[![CI](https://github.com/urikdev/Urik/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/urikdev/Urik/actions/workflows/ci.yml)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-[![Release](https://img.shields.io/github/v/release/urikdev/Urik?include_prereleases)](https://github.com/urikdev/Urik/releases)
-[![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/urikdev/Urik/total)](https://github.com/urikdev/Urik/releases)
-
-Privacy-focused Android keyboard with swipe typing, custom layouts, and password manager support. No tracking, 100% on-device, and fully open source.
-
-<p float="left" align="middle">
-  <img src="https://urik.io/screenshots/notracking.webp" width="200">
-  <img src="https://urik.io/screenshots/multilingual.webp" width="200">
-  <img src="https://urik.io/screenshots/swipe.webp" width="200">
-  <img src="https://urik.io/screenshots/customize.webp" width="200">
-</p>
+> pfikle is an independent fork of [Urik](https://github.com/urikdev/Urik), a privacy-focused Android keyboard. We thank the original developers and contributors for the excellent foundation they created. Following Urik's announcement of an indefinite development hiatus, this project continues development under a separate identity. pfikle is independently maintained and is not affiliated with or endorsed by the Urik development team. Original copyright notices and source history are preserved.
 
 ## Status
 
-<p><a href="https://f-droid.org/packages/com.urik.keyboard/" target="_blank"><img src="https://f-droid.org/badge/get-it-on.png" alt="Get it on F-Droid" style="width: 280px"></a></p>
-<p>Or download the APK directly from <a href="https://github.com/urikdev/Urik/releases" target="_blank">GitHub Releases</a>.</p>
+pfikle is **pre-release**. There are no pfikle releases yet; the first will be labelled alpha. Until then:
 
+- The app still shows the name **Urik** and uses the application ID **`com.urik.keyboard`**. Both change before the first release.
+- Because of that shared ID, a pfikle build installed today **replaces an installed Urik** and cannot run alongside it.
+- Releases published by Urik are Urik's, not pfikle's.
+
+## Principles
+
+- **Private.** No telemetry, keystroke exfiltration, advertising, analytics or logging of what you type.
+- **Local.** Spell checking, suggestions, gesture typing and language processing work offline.
+- **Open.** Source code and build instructions are public, under the GPL.
+- **Independent.** No accounts, cloud services or Google Play Services are needed to use the keyboard.
+- **Yours.** Your layouts, languages and preferences stay on your device. Password managers work through Android's own autofill.
+
+The keyboard delivers what you type to the app you are typing in. What that app does with it is up to the app.
 
 ## Features
 
+These come from Urik and are unchanged unless [CHANGELOG.md](CHANGELOG.md) says otherwise.
+
 **Input**
 - Swipe typing with geometric path matching and vertex detection
-- One-handed and split modes with coordinate transformation
-- Adaptive layout for tablets and foldables
+- One-handed and split modes; adaptive layout for tablets and foldables
 - Long-press for character variations and custom key mapping
-- Long-press comma key to switch keyboards (IME picker)
-- Spacebar swipe for cursor control
-- Backspace swipe to delete previous word
-- Optional number row
-- QWERTZ, AZERTY, Dvorak, Colemak, Workman, Bds and Hcesar layouts
-- Hardware keyboard detection
+- Spacebar swipe to move the cursor; backspace swipe to delete the previous word
+- Optional number row; hardware keyboard detection
+- QWERTY, QWERTZ, AZERTY, Dvorak, Colemak, Workman, BDS (Bulgarian) and HCESAR (Portuguese) layouts
 
-**Intelligence**
-- Local bigram model for next-word prediction
-- On-device spell checking using URIK (Ultra-compressed Ranked Input Korpus) — a custom binary dictionary format with Levenshtein automaton traversal
-- Autocorrect with configurable pause-on-misspell; skips URLs, emails, and punctuation
-- Word learning with encrypted SQLCipher database
-- User-specific word frequency tracking
-- 19 supported languages with dedicated language toggle button
-- Merged dictionaries mode for multilingual typing sessions
-- Emoji search with keyword support
+**Language**
+- 19 languages, with a language toggle key and a merged-dictionaries mode for multilingual typing
+- On-device spell checking with a compact binary dictionary format (URIK) and Levenshtein automaton search
+- Autocorrect with an optional pause on misspelled words; URLs, emails and punctuation are skipped
+- Local next-word prediction from word pairs you type
+- Word learning, stored in an encrypted database
+- Japanese kana-to-kanji conversion
+- Emoji search with keywords
 
 **Integration**
-- Inline autofill support for password managers (Android 11+)
-- Clipboard history with encrypted storage
+- Inline autofill suggestions from password managers (Android 11+)
+- Clipboard history with encrypted storage (can be turned off)
 
 **Customization**
-- 15+ built-in themes with favorites and Material You dynamic theming (Android 12+)
-- Custom long-press symbol and key assignments
-- Haptic feedback strength slider
-- Auto-capitalization toggle
-- Configurable key size, key label size, spacebar size, and cursor speed
-- Manage learned words: browse, search, and delete entries
-- WCAG AA contrast and TalkBack support
+- 15+ themes, including Material You dynamic colour (Android 12+)
+- Adjustable key size, label size, spacebar size, haptics and cursor speed
+- Browse, search and delete learned words
 
 **Privacy**
-- No telemetry, analytics, or network permissions
-- Local on-device processing
-- Encrypted local storage for user data (AES-256 + Android Keystore)
-- Biometric authentication for accessing learned words
-- Dictionary export and import for backup or migration
-- Bigram predictions and word frequencies remain local-only (not exported)
+- No `INTERNET` permission
+- Encrypted local storage (SQLCipher, AES-256, key held in the Android Keystore)
+- No learning, suggestions or caching in password fields
+- Learned words can be exported and imported; word-pair and frequency data never leave the device
 
-## Privacy
+[PRIVACY.md](PRIVACY.md) describes exactly what is stored and how to delete it.
 
-All processing happens on-device. No data leaves your phone. User dictionary and learned words are stored in an encrypted local database.
+## What pfikle has changed so far
 
-We answer to our users, not investors. 
+pfikle diverges from Urik at commit [`d096280`](https://github.com/urikdev/Urik/commit/d096280c7e0d8b86d3b31e4ca433f44681b5c024), tagged `urik-base`. Changes since then:
 
-## Requirements
+- **Password-manager suggestions now appear and can be tapped.** Inline autofill suggestions were inflated at a fixed size that ignored each suggestion's size limits, and added with a layout that collapsed them to zero width.
+- **Typing no longer freezes on long or fast-typed words.** Suggestion lookups now wait 150 ms instead of 10 ms, superseded lookups stop early, and a redundant extra search was removed. The worst case measured fell from about 7.8 s to 0.4 s.
+- **The password-manager strip comes back when you empty a field.** Previously it stayed hidden after you typed and then deleted everything.
+- **A crash when the suggestion bar was rebuilt is fixed.**
+- **A diagnostic build for developers**; see below.
 
-- Android 8.0 or higher (API level 26+)
+[CHANGELOG.md](CHANGELOG.md) has the details.
 
-## Building from Source
+## Building from source
+
+Requirements:
+
+- JDK 21 (CI uses Eclipse Temurin 21)
+- Android SDK with platform 36
+- No Android Studio needed; the Gradle wrapper downloads Gradle itself
+
 ```bash
-git clone https://github.com/urikdev/Urik.git
-cd Urik
-./gradlew assembleDebug
+git clone https://github.com/pfikle/pfikle.git
+cd pfikle
+./gradlew assembleDebug        # app/build/outputs/apk/debug/
 ```
 
-Requirements: Android Studio Panda+, JDK 17+, Android SDK 36+
+Checks that CI runs before a change is merged:
 
-## Contributing
+```bash
+./gradlew ktlintCheck detekt test
+./gradlew assembleRelease
+bash scripts/verify-no-recorder.sh app/build/outputs/apk/release/app-release-unsigned.apk
+```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+Without signing configured, the release APK is unsigned (`app-release-unsigned.apk`). Release signing is read from the `RELEASE_KEYSTORE_PATH`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_ALIAS` and `RELEASE_KEY_PASSWORD` environment variables; never commit a keystore or password.
 
-## Security
+### Build types
 
-Report vulnerabilities via [SECURITY.md](SECURITY.md).
+| Build type | Purpose |
+|---|---|
+| `debug` | Everyday development |
+| `release` | What gets published. Minified with R8. |
+| `diagnostic` | Developer testing only. Includes the typing recorder below. Never published. |
 
-## Dictionary Data
+**About the diagnostic typing recorder.** Some bugs only happen with real typing on a real phone. The `diagnostic` build contains a recorder that writes the keyboard's input events to a file on the device so a developer can replay what happened. It is built so it cannot reach normal users:
 
-Spell checking uses word frequency lists from [FrequencyWords](https://github.com/hermitdave/FrequencyWords) by hermitdave, derived from the OpenSubtitles corpus.
+- It exists only in `app/src/diagnostic/`. The `debug` and `release` builds contain an empty stand-in.
+- CI runs `scripts/verify-no-recorder.sh` on every release APK and fails the build if any trace of the recorder is present.
+- Even in the diagnostic build it is off until you switch it on in its own Diagnostics screen, and it switches itself off after 4 hours.
+- It never records password or other secure fields.
+- It keeps at most about 4 MB, in the app's private storage. Switching it off deletes the recording. The only way to get the file off the phone is the Export button, which saves it wherever you choose; the app has no network permission.
 
-- License: CC-BY-SA-4.0
-- Modifications: Filtered top-N by frequency per language, compiled to URIK binary format at build time
+## Known limitations
 
-## Emoji Annotations
+- Not yet rebranded: app name, icon, application ID and in-app links still point to Urik.
+- No pfikle releases, signing key or F-Droid listing yet.
+- Some inherited documents (store descriptions, issue templates) still describe Urik.
 
-Emoji search uses multilingual keyword annotations from [Unicode CLDR](https://github.com/unicode-org/cldr-json) (Common Locale Data Repository).
+## Contributing and security
 
-- License: Unicode License V3
-- Modifications: Extracted emoji annotations, converted to searchable JSON format
+- [CONTRIBUTING.md](CONTRIBUTING.md) explains how to propose changes.
+- [SECURITY.md](SECURITY.md) explains how to report a vulnerability privately.
 
-## Japanese Conversion Data
+## Licence and attribution
 
-Kana-to-kanji conversion uses dictionary data from [Mozc](https://github.com/google/mozc) by Google LLC.
+pfikle is free software under the **GNU General Public License, version 3 only** (GPL-3.0-only); see [LICENSE](LICENSE). It is a modified version of Urik, Copyright © 2025 Urik Development and contributors. [NOTICE](NOTICE) records the modification notice, the divergence commit and every bundled third-party component.
 
-- License: BSD 3-Clause
-- Modifications: Extracted reading/surface/frequency triples; converted cost values to frequency scores; filtered single-character hiragana entries (covered by the spell-check dictionary)
+### Data and libraries from others
 
-## License
+| What | From | Licence |
+|---|---|---|
+| Spell-check word lists | [FrequencyWords](https://github.com/hermitdave/FrequencyWords) by Hermit Dave, from the OpenSubtitles corpus | CC BY-SA 4.0 |
+| Japanese conversion data | [Mozc](https://github.com/google/mozc) open-source dictionary, based on IPAdic (NAIST) and ICOT data, plus the public-domain Okinawa dictionary | IPAdic/ICOT terms ([full text](third_party/licenses/mozc-LICENSE.txt)) |
+| Emoji keywords | [Unicode CLDR](https://github.com/unicode-org/cldr-json) | Unicode License v3 |
+| Encrypted database | [SQLCipher for Android](https://github.com/sqlcipher/sqlcipher-android), Zetetic LLC | BSD 3-Clause |
+| Icons | [Material Symbols](https://github.com/google/material-design-icons), Google | Apache 2.0 |
+| Libraries | AndroidX, Material Components, Dagger Hilt, Kotlin, kotlinx | Apache 2.0 |
 
-GNU General Public License v3.0
-
-<p align="center"><a href="https://www.buymeacoffee.com/urikdevelopment" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a></p>
+Urik changed each dataset when building it into the app; NOTICE describes how.

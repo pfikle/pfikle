@@ -16,6 +16,8 @@
     <string name="about_version">Version</string>
     <string name="about_copyright">Copyright © 2025 Urik Development</string>
     <string name="about_license">License: GNU GPL v3.0</string>
+    <string name="about_modification_notice" translatable="false">Modified version of Urik. Modifications Copyright © 2026 pfikle contributors, first made 2026-07-20.</string>
+    <string name="about_warranty_notice" translatable="false">This program comes with ABSOLUTELY NO WARRANTY. It is free software: you may redistribute and modify it under the GNU General Public License, version 3 only. See Settings > Open Source Licenses for the full licence text.</string>
     <string name="about_source_code">Source Code</string>
     <string name="about_release_notes">Release Notes</string>
     <string name="about_report_bug">Report a Bug</string>

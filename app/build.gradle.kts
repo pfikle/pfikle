@@ -1,3 +1,4 @@
+import javax.inject.Inject
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -126,11 +127,45 @@ kotlin {
     }
 }
 
+// Ships the repository's LICENSE, NOTICE and third_party/licenses/*.txt in the app as
+// assets/licenses/, so the in-app licence screen always shows the same texts as the repo.
+abstract class CopyLegalNotices : DefaultTask() {
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.NAME_ONLY)
+    abstract val sources: ConfigurableFileCollection
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @get:Inject
+    abstract val fileSystem: FileSystemOperations
+
+    @TaskAction
+    fun copy() {
+        fileSystem.sync {
+            from(sources)
+            into(outputDir.dir("licenses"))
+        }
+    }
+}
+
+val copyLegalNotices =
+    tasks.register<CopyLegalNotices>("copyLegalNotices") {
+        sources.from(
+            rootProject.file("LICENSE"),
+            rootProject.file("NOTICE"),
+            rootProject.fileTree("third_party/licenses") { include("*.txt") }
+        )
+    }
+
 // AGP only creates host (unit) tests for the debug build type by default. Also run them
 // for the diagnostic build type so the recorder's own tests in src/testDiagnostic execute.
 androidComponents {
     beforeVariants(selector().withBuildType("diagnostic")) { variant ->
         variant.hostTests[com.android.build.api.variant.HostTestBuilder.UNIT_TEST_TYPE]?.enable = true
+    }
+    onVariants { variant ->
+        variant.sources.assets?.addGeneratedSourceDirectory(copyLegalNotices, CopyLegalNotices::outputDir)
     }
 }
 

@@ -14,6 +14,7 @@ Divergence point: Urik commit [`d096280`](https://github.com/urikdev/Urik/commit
 - **Multi-second typing freezes on long or fast-typed words** (2026-08-01, `baa56cc`). Suggestion requests piled up and each ran a full fuzzy dictionary search. The debounce is now 150 ms (was 10 ms), the search checks for cancellation every 512 nodes so superseded searches stop, and a redundant second "fat-finger" search was removed. Worst-case suggestion time in testing fell from 7,751 ms to 422 ms. Also submitted to Urik as pull request #854.
 - **Crash when re-adding suggestion-bar indicator views after the bar was rebuilt** (2026-11-04, `05172c5`).
 - **Password-manager autofill strip did not come back after a field was emptied** (2026-11-04, `a76d306`). After typing in a field and deleting everything, the strip stayed hidden. It now returns when the field is empty again.
+- **In-app licence notices were incomplete** (2026-12-23). Settings → Open Source Licenses showed shortened licence summaries without copyright lines and omitted the Japanese dictionary data and the Material icons. It now shows each component's copyright, the full licence texts (copied at build time from `LICENSE`, `NOTICE` and `third_party/licenses/`) and the GPL notice. Dictionary Data now credits Mozc/IPAdic, and About now shows the modification notice and the no-warranty statement that GPLv3 asks for.
 
 ### Added
 

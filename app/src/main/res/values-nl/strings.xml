@@ -1,6 +1,4 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="ime_name" translatable="false">Urik Toetsenbord</string>
-    <string name="ime_label">Urik Toetsenbord</string>
     <string name="ime_description">Swipen typen, spellingscontrole en meertalige ondersteuning zonder je privacy in gevaar te brengen. Geen telemetrie. Geen gegevensverzameling. Alles blijft op je apparaat.</string>
 
     <!-- Settings -->
@@ -330,7 +328,7 @@
     <string name="clipboard_panel_empty">Geen klembordgeschiedenis</string>
     <string name="clipboard_panel_delete_all">Alles verwijderen</string>
     <string name="clipboard_panel_delete_all_confirm">Alle niet-vastgezette klemborditems verwijderen?</string>
-    <string name="clipboard_consent_message">Urik kan klembordinhoud onbeperkt lezen en opslaan. Als je dit niet wilt, ga dan naar instellingen en schakel de klembordgeschiedenis uit.</string>
+    <string name="clipboard_consent_message">pfikle kan klembordinhoud onbeperkt lezen en opslaan. Als je dit niet wilt, ga dan naar instellingen en schakel de klembordgeschiedenis uit.</string>
     <string name="clipboard_panel_close">Klembord sluiten</string>
 
     <!-- Clipboard Accessibility -->

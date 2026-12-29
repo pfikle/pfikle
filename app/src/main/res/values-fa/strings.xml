@@ -1,6 +1,4 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="ime_name">کیبورد Urik</string>
-    <string name="ime_label">کیبورد Urik</string>
     <string name="ime_description">تایپ با کشیدن دست (سوایپ)، بررسی املا، و پشتیبانی چندزبانه بدون به خطر انداختن حریم خصوصی شما. بدون ثبت داده. بدون جمع‌آوری اطلاعات. همه چیز روی دستگاه شما باقی می‌ماند.</string>
 
     <!-- Settings -->
@@ -329,7 +327,7 @@
     <string name="clipboard_panel_empty">تاریخچه کلیپ‌بورد خالی است</string>
     <string name="clipboard_panel_delete_all">حذف همه</string>
     <string name="clipboard_panel_delete_all_confirm">همه موارد سنجاق‌نشده کلیپ‌بورد حذف شوند؟</string>
-    <string name="clipboard_consent_message">Urikمی‌تواند محتوای کلیپ‌بورد را بخواند و به طور نامحدود ذخیره کند. اگر این را نمی‌خواهید، به تنظیمات بروید و تاریخچه کلیپ‌بورد را خاموش کنید.</string>
+    <string name="clipboard_consent_message">pfikle می‌تواند محتوای کلیپ‌بورد را بخواند و به طور نامحدود ذخیره کند. اگر این را نمی‌خواهید، به تنظیمات بروید و تاریخچه کلیپ‌بورد را خاموش کنید.</string>
     <string name="clipboard_panel_close">بستن کلیپ‌بورد</string>
 
     <!-- Clipboard Accessibility -->

@@ -24,6 +24,11 @@ PARTICULAR PURPOSE. See the GNU General Public License for more details.
 Urik is distributed under GPL version 3 and its notices offer no "or any later
 version" option. pfikle keeps that: version 3 only.
 
+The pfikle. launcher icon (the "pf." lettermark in D2 Teal, the
+pfikle_launcher* resources under app/src/main/res/) is Copyright (C) 2026
+pfikle contributors and is distributed under the same licence as the code,
+GPL-3.0-only.
+
 Notice of modification (GPLv3 section 5(a))
 -------------------------------------------
 pfikle diverges from Urik at commit

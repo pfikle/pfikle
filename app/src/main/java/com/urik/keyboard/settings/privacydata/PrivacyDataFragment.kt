@@ -278,7 +278,7 @@ class PrivacyDataFragment : PreferenceFragmentCompat() {
                 Intent(Intent.ACTION_SEND).apply {
                     type = "application/json"
                     putExtra(Intent.EXTRA_STREAM, uri)
-                    putExtra(Intent.EXTRA_SUBJECT, "Urik Keyboard Error Log")
+                    putExtra(Intent.EXTRA_SUBJECT, "pfikle. Error Log")
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }
 
@@ -307,7 +307,7 @@ class PrivacyDataFragment : PreferenceFragmentCompat() {
 
     private fun launchExportPicker() {
         val dateStr = LocalDate.now().format(DateTimeFormatter.ISO_LOCAL_DATE)
-        val fileName = "urik_dictionary_$dateStr.json"
+        val fileName = "pfikle_dictionary_$dateStr.json"
 
         val intent =
             Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
@@ -329,7 +329,7 @@ class PrivacyDataFragment : PreferenceFragmentCompat() {
 
     private fun launchExportSettingsPicker() {
         val dateStr = LocalDate.now().format(DateTimeFormatter.ISO_LOCAL_DATE)
-        val fileName = "urik_settings_$dateStr.json"
+        val fileName = "pfikle_settings_$dateStr.json"
 
         val intent =
             Intent(Intent.ACTION_CREATE_DOCUMENT).apply {

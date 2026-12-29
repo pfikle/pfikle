@@ -1,6 +1,4 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="ime_name">Klawiatura Urik</string>
-    <string name="ime_label">Klawiatura Urik</string>
     <string name="ime_description">Pisanie gestami, sprawdzanie pisowni i obsługa wielu języków bez naruszania prywatności. Bez telemetrii. Bez gromadzenia danych. Wszystko pozostaje na twoim urządzeniu.</string>
 
     <!-- Settings -->
@@ -314,7 +312,7 @@
     <string name="clipboard_panel_empty">Brak historii schowka</string>
     <string name="clipboard_panel_delete_all">Usuń Wszystko</string>
     <string name="clipboard_panel_delete_all_confirm">Usunąć wszystkie nieprzypięte elementy schowka?</string>
-    <string name="clipboard_consent_message">Urik może odczytywać i przechowywać zawartość schowka w nieskończoność. Jeśli nie chcesz, aby to się działo, przejdź do ustawień i wyłącz historię schowka.</string>
+    <string name="clipboard_consent_message">pfikle może odczytywać i przechowywać zawartość schowka w nieskończoność. Jeśli nie chcesz, aby to się działo, przejdź do ustawień i wyłącz historię schowka.</string>
     <string name="clipboard_panel_close">Zamknij schowek</string>
 
     <!-- Clipboard Accessibility -->

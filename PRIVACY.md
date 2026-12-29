@@ -21,7 +21,7 @@ pfikle is an independently maintained open-source project: https://github.com/pf
 
 The pfikle project does not receive any of your data. Everything described below stays on your device, under your control.
 
-**Note for pre-release builds:** until pfikle is rebranded, the app still shows the name "Urik" and uses Urik's application ID. Settings paths below are the same.
+pfikle installs as its own app (`org.pfikle.keyboard`), separate from Urik. It cannot read Urik's data, and Urik cannot read pfikle's.
 
 ## Data We Collect
 

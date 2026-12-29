@@ -1,6 +1,4 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="ime_name">Klávesnice Urik</string>
-    <string name="ime_label">Klávesnice Urik</string>
     <string name="ime_description">Psaní tahem, kontrola pravopisu, a vícejazyčná podpora bez ohrožení vašeho soukromí. Žádná telemetrie. Žádný sběr dat. Vše zůstává na vašem zařízení.</string>
 
     <!-- Settings -->
@@ -307,7 +305,7 @@
     <string name="clipboard_panel_delete_all_confirm">Smazat všechny nepřipnuté položky schránky?</string>
 
     <!-- Clipboard Accessibility -->
-    <string name="clipboard_consent_message">Urik může číst a ukládat obsah schránky do nekonečna. Pokud si to nepřejete, přejděte do nastavení a vypněte historii schránky.</string>
+    <string name="clipboard_consent_message">pfikle může číst a ukládat obsah schránky do nekonečna. Pokud si to nepřejete, přejděte do nastavení a vypněte historii schránky.</string>
     <string name="clipboard_panel_close">Zavřít schránku</string>
     <string name="clipboard_item_description">Položka schránky: %1$s</string>
     <string name="clipboard_item_pin">Připnout položku schránky</string>

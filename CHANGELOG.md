@@ -26,6 +26,9 @@ Divergence point: Urik commit [`d096280`](https://github.com/urikdev/Urik/commit
 - Corrected the licence of the Japanese conversion data: Mozc's dictionary data is under the IPAdic/NAIST and ICOT terms, not Mozc's BSD licence, and those terms must accompany every copy.
 - CONTRIBUTING, SECURITY and PRIVACY updated for pfikle.
 
-### Not changed yet
+### Changed
 
-- The app name, icon, application ID (`com.urik.keyboard`) and in-app links still belong to Urik. They change before the first release.
+- **New identity: pfikle.** (2026-12-23). The application ID is now `org.pfikle.keyboard`, so pfikle installs alongside Urik with its own separate data; nothing is migrated automatically. The launcher and keyboard-picker name is "pfikle." in every language. About links point to pfikle, including pfikle's own Buy Me a Coffee page in place of Urik's. Exported files are named `pfikle_dictionary_*.json` and `pfikle_settings_*.json`; the format is unchanged, so files exported from Urik can be imported. Versioning restarts at `0.1.0-alpha` (versionCode 1). Release tags use the `pfikle-v` prefix.
+- **New launcher icon:** the pfikle. "pf." lettermark in D2 Teal, as an adaptive icon with a themed (monochrome) variant for Android 13+. The artwork is licensed GPL-3.0-only, like the code. Urik's launcher icon files are removed.
+- Store metadata rewritten for pfikle (English only); Urik's translated descriptions and images removed.
+

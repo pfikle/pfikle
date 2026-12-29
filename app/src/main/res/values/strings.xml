@@ -1,7 +1,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name" translatable="false">Urik</string>
-    <string name="ime_name">Urik Keyboard</string>
-    <string name="ime_label">Urik Keyboard</string>
+    <string name="app_name" translatable="false">pfikle.</string>
+    <string name="ime_name" translatable="false">pfikle.</string>
+    <string name="ime_label" translatable="false">pfikle.</string>
     <string name="ime_description">Swipe typing, spell check and multilingual support without compromising your privacy. No telemetry. No data collection. Everything stays on your device.</string>
 
     <!-- Settings -->
@@ -16,7 +16,8 @@
     <string name="about_version">Version</string>
     <string name="about_copyright">Copyright © 2025 Urik Development</string>
     <string name="about_license">License: GNU GPL v3.0</string>
-    <string name="about_modification_notice" translatable="false">Modified version of Urik. Modifications Copyright © 2026 pfikle contributors, first made 2026-07-20.</string>
+    <string name="about_pfikle_copyright" translatable="false">Copyright © 2026 pfikle contributors</string>
+    <string name="about_modification_notice" translatable="false">A modified version of Urik, changed from 2026-07-20 onward.</string>
     <string name="about_warranty_notice" translatable="false">This program comes with ABSOLUTELY NO WARRANTY. It is free software: you may redistribute and modify it under the GNU General Public License, version 3 only. See Settings > Open Source Licenses for the full licence text.</string>
     <string name="about_source_code">Source Code</string>
     <string name="about_release_notes">Release Notes</string>
@@ -357,7 +358,7 @@
     <string name="clipboard_panel_empty">No clipboard history</string>
     <string name="clipboard_panel_delete_all">Delete All</string>
     <string name="clipboard_panel_delete_all_confirm">Delete all unpinned clipboard items?</string>
-    <string name="clipboard_consent_message">Urik can read and store clipboard contents indefinitely. If you do not want this, go to settings and turn off clipboard history.</string>
+    <string name="clipboard_consent_message">pfikle can read and store clipboard contents indefinitely. If you do not want this, go to settings and turn off clipboard history.</string>
     <string name="clipboard_panel_close">Close clipboard</string>
 
     <!-- Clipboard Accessibility -->

@@ -17,11 +17,12 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.urik.keyboard"
+        // The Kotlin namespace stays com.urik.keyboard; only the installed app identity changes.
+        applicationId = "org.pfikle.keyboard"
         minSdk = 26
         targetSdk = 36
-        versionCode = 64
-        versionName = "0.23.1-beta"
+        versionCode = 1
+        versionName = "0.1.0-alpha"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

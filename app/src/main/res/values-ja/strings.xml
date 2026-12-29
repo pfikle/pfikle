@@ -1,6 +1,4 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="ime_name">Urik キーボード</string>
-    <string name="ime_label">Urik キーボード</string>
     <string name="ime_description">スワイプ入力、スペルチェック、多言語対応をプライバシーを損なわずに実現。テレメトリなし。データ収集なし。すべてデバイス上に保存。</string>
 
     <!-- Settings -->
@@ -345,7 +343,7 @@
     <string name="clipboard_panel_empty">クリップボード履歴はありません</string>
     <string name="clipboard_panel_delete_all">すべて削除</string>
     <string name="clipboard_panel_delete_all_confirm">ピン留めされていないクリップボードの項目をすべて削除しますか？</string>
-    <string name="clipboard_consent_message">Urikはクリップボードの内容を無期限に読み取り・保存できます。不要な場合は設定でクリップボード履歴をオフにしてください。</string>
+    <string name="clipboard_consent_message">pfikleはクリップボードの内容を無期限に読み取り・保存できます。不要な場合は設定でクリップボード履歴をオフにしてください。</string>
     <string name="clipboard_panel_close">クリップボードを閉じる</string>
 
     <!-- Clipboard Accessibility -->

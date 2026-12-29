@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="ime_name">Πληκτρολόγιο Urik</string>
-    <string name="ime_label">Πληκτρολόγιο Urik</string>
     <string name="ime_description">Πληκτρολόγηση σάρωσης, έλεγχος ορθογραφίας και πολυγλωσσική υποστήριξη με απόλυτο σεβασμό στην ιδιωτικότητά σας. Χωρίς τηλεμετρία και συλλογή δεδομένων. Όλα μένουν στη συσκευή σας.</string>
     <!-- Settings -->
     <string name="enable_keyboard_title">Ενεργοποίηση</string>
@@ -298,7 +296,7 @@
     <string name="clipboard_panel_empty">Δεν υπάρχει ιστορικό προχείρου</string>
     <string name="clipboard_panel_delete_all">Διαγραφή όλων</string>
     <string name="clipboard_panel_delete_all_confirm">Διαγραφή όλων των μη καρφιτσωμένων στοιχείων του προχείρου;</string>
-    <string name="clipboard_consent_message">Το Urik μπορεί να διαβάζει και να αποθηκεύει τα περιεχόμενα του προχείρου επ\' αόριστον. Αν δεν το θέλετε, μεταβείτε στις ρυθμίσεις και απενεργοποιήστε το ιστορικό προχείρου.</string>
+    <string name="clipboard_consent_message">Το pfikle μπορεί να διαβάζει και να αποθηκεύει τα περιεχόμενα του προχείρου επ\' αόριστον. Αν δεν το θέλετε, μεταβείτε στις ρυθμίσεις και απενεργοποιήστε το ιστορικό προχείρου.</string>
     <string name="clipboard_panel_close">Κλείσιμο προχείρου</string>
     <!-- Clipboard Accessibility -->
     <string name="clipboard_item_description">Στοιχείο προχείρου: %1$s</string>

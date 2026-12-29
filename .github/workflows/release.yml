@@ -3,7 +3,7 @@ name: Release
 on:
   push:
     tags:
-      - 'v*'
+      - 'pfikle-v*'
 
 concurrency:
   group: release-${{ github.ref }}
@@ -65,16 +65,16 @@ jobs:
         run: |
           VERSION=${GITHUB_REF#refs/tags/}
           echo "VERSION=$VERSION" >> $GITHUB_OUTPUT
-          echo "VERSION_CLEAN=${VERSION#v}" >> $GITHUB_OUTPUT
+          echo "VERSION_CLEAN=${VERSION#pfikle-v}" >> $GITHUB_OUTPUT
 
       - name: Rename APK
         run: |
-          mv app/build/outputs/apk/release/app-release.apk app/build/outputs/apk/release/Urik-${{ steps.get_version.outputs.VERSION }}.apk
+          mv app/build/outputs/apk/release/app-release.apk app/build/outputs/apk/release/${{ steps.get_version.outputs.VERSION }}.apk
 
       - name: Generate SHA256
         run: |
           cd app/build/outputs/apk/release
-          sha256sum Urik-${{ steps.get_version.outputs.VERSION }}.apk > SHA256.txt
+          sha256sum ${{ steps.get_version.outputs.VERSION }}.apk > SHA256.txt
           cat SHA256.txt
 
       - name: Cleanup keystore
@@ -86,7 +86,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            app/build/outputs/apk/release/Urik-${{ steps.get_version.outputs.VERSION }}.apk
+            app/build/outputs/apk/release/${{ steps.get_version.outputs.VERSION }}.apk
             app/build/outputs/apk/release/SHA256.txt
           draft: true
           generate_release_notes: true

@@ -1,9 +1,9 @@
 ---
 name: Bug Report
-about: Report a bug in Urik Keyboard
+about: Report a bug in pfikle
 title: "[BUG] "
 labels: bug
-assignees: urikdev
+assignees: ""
 
 ---
 

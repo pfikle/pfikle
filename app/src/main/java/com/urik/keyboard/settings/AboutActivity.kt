@@ -136,39 +136,40 @@ class AboutActivity : AppCompatActivity() {
 
         val text =
             """
-            ${getString(R.string.about_version)}: $versionName ($versionCode)
+            ${getString(R.string.about_version)}: ${getString(R.string.app_name)} $versionName ($versionCode)
 
-            ${getString(R.string.about_copyright)}
+            ${getString(R.string.about_pfikle_copyright)}
             ${getString(R.string.about_modification_notice)}
+            ${getString(R.string.about_copyright)}
             ${getString(R.string.about_license)}
 
             ${getString(R.string.about_warranty_notice)}
 
             ${getString(R.string.about_source_code)}
-            https://github.com/urikdev/Urik
+            https://github.com/pfikle/pfikle
 
             ${getString(R.string.about_release_notes)}
-            https://github.com/urikdev/Urik/releases
+            https://github.com/pfikle/pfikle/releases
 
             ${getString(R.string.about_report_bug)}
-            https://github.com/urikdev/Urik/issues
+            https://github.com/pfikle/pfikle/issues
 
             ${getString(R.string.about_privacy_policy)}
-            https://github.com/urikdev/Urik/blob/main/PRIVACY.md
+            https://github.com/pfikle/pfikle/blob/main/PRIVACY.md
 
             ${getString(R.string.about_support)}
-            https://buymeacoffee.com/urikdevelopment
+            https://buymeacoffee.com/pfikledev
             """.trimIndent()
 
         val spannable = SpannableString(text)
 
         val links =
             listOf(
-                "https://github.com/urikdev/Urik",
-                "https://github.com/urikdev/Urik/releases",
-                "https://github.com/urikdev/Urik/issues",
-                "https://github.com/urikdev/Urik/blob/main/PRIVACY.md",
-                "https://buymeacoffee.com/urikdevelopment"
+                "https://github.com/pfikle/pfikle",
+                "https://github.com/pfikle/pfikle/releases",
+                "https://github.com/pfikle/pfikle/issues",
+                "https://github.com/pfikle/pfikle/blob/main/PRIVACY.md",
+                "https://buymeacoffee.com/pfikledev"
             )
 
         links.forEach { url ->

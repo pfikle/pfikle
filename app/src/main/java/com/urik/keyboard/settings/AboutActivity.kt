@@ -155,6 +155,9 @@ class AboutActivity : AppCompatActivity() {
 
             ${getString(R.string.about_privacy_policy)}
             https://github.com/pfikle/pfikle/blob/main/PRIVACY.md
+
+            ${getString(R.string.about_support)}
+            https://buymeacoffee.com/pfikledev
             """.trimIndent()
 
         val spannable = SpannableString(text)
@@ -164,7 +167,8 @@ class AboutActivity : AppCompatActivity() {
                 "https://github.com/pfikle/pfikle",
                 "https://github.com/pfikle/pfikle/releases",
                 "https://github.com/pfikle/pfikle/issues",
-                "https://github.com/pfikle/pfikle/blob/main/PRIVACY.md"
+                "https://github.com/pfikle/pfikle/blob/main/PRIVACY.md",
+                "https://buymeacoffee.com/pfikledev"
             )
 
         links.forEach { url ->

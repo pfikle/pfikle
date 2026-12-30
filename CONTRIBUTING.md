@@ -17,6 +17,7 @@ pfikle is a privacy-first keyboard. A pull request that breaks any of these will
 - No network access of any kind. The app must not request `android.permission.INTERNET`.
 - No analytics, telemetry, crash reporting services or advertising.
 - No dependencies that contact a server at runtime.
+- No new permissions, and no new components other apps can reach. `scripts/verify-privacy.py` checks the release APK's permissions, reachable components and dependencies against allowlists; changing an allowlist needs a reason in the pull request and in [PRIVACY.md](PRIVACY.md).
 - Nothing typed is stored except what [PRIVACY.md](PRIVACY.md) documents, and nothing from password or other secure fields.
 - Anything that records typed text for debugging must be opt-in, local only, and impossible in release builds. The diagnostic recorder in `app/src/diagnostic/` is the pattern to follow, and `scripts/verify-no-recorder.sh` must keep passing.
 
@@ -31,6 +32,8 @@ pfikle is a privacy-first keyboard. A pull request that breaks any of these will
    ./gradlew ktlintCheck detekt test
    ./gradlew assembleRelease
    bash scripts/verify-no-recorder.sh app/build/outputs/apk/release/app-release-unsigned.apk
+   ./gradlew -q :app:dependencies --configuration releaseRuntimeClasspath > app/build/release-dependencies.txt
+   python3 scripts/verify-privacy.py app/build/outputs/apk/release/app-release-unsigned.apk --deps app/build/release-dependencies.txt
    ```
 
 5. Open a pull request against `main`. Use `Fixes #N` to link the issue, and say how you tested it, including on a device if the change affects typing.

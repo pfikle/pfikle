@@ -1776,6 +1776,7 @@ open class UrikInputMethodService :
         inputState.isUrlOrEmailField = c.isUrlOrEmailField
         inputState.isSuggestionsDisabled = c.isSuggestionsDisabled
         inputState.isPersonalizedLearningDisabled = c.isPersonalizedLearningDisabled
+        recentEmojiProvider.isRecordingPaused = c.isPersonalizedLearningDisabled
     }
 
     override fun onFinishInput() {

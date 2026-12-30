@@ -20,6 +20,7 @@ Divergence point: Urik commit [`d096280`](https://github.com/urikdev/Urik/commit
 - **pfikle asked Google Play Services for a newer emoji font at startup** (2026-12-29). Android's emoji library (EmojiCompat) starts itself automatically and requests a downloadable emoji font from the Google Play Services font provider where one is installed. That startup step is now removed, so pfikle makes no such request; emoji use the device's own fonts, and the emoji picker still hides emoji the device cannot draw.
 - **Sharing the error log exposed more files than needed** (2026-12-29). The file-sharing setup behind Settings → Privacy & Data → Export error log covered the app's whole private files folder, although only the error log was ever shared. The log is now copied into its own folder, and only that folder can be shared.
 - **Slovak had no punctuation set** (2026-12-29, inherited from Urik). Slovak fell back to English punctuation and logged an error each time. It now has its own set, with Slovak quotation marks („…“), and a test checks that every bundled language has one.
+- **Emoji picked in private and incognito fields were saved to recent emoji** (2026-12-29). Recent-emoji history now pauses in fields that ask keyboards not to learn, like the rest of pfikle's learning.
 
 ### Added
 

@@ -28,6 +28,13 @@ constructor(
     }
 
     private val mutex = Mutex()
+
+    /**
+     * While true, picks are not saved to the recent list. Set for fields that ask keyboards not to
+     * learn (`IME_FLAG_NO_PERSONALIZED_LEARNING`), such as private browser tabs.
+     */
+    @Volatile
+    var isRecordingPaused = false
     private var cachedList: MutableList<String>? = null
 
     private suspend fun ensureLoaded(): MutableList<String> = mutex.withLock {
@@ -65,6 +72,7 @@ constructor(
     override suspend fun getRecentEmojiList(): List<String> = ensureLoaded().toList()
 
     override fun recordSelection(emoji: String) {
+        if (isRecordingPaused) return
         scope.launch {
             val list = ensureLoaded()
             mutex.withLock {

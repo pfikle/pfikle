@@ -319,7 +319,7 @@ Number-only fields (e.g., OTP codes, calculators) use a direct-commit mode that 
 
 ### Private and Incognito Fields
 
-Apps can ask keyboards not to learn from a field (Android's `IME_FLAG_NO_PERSONALIZED_LEARNING`). Private browser tabs and "incognito keyboard" options in messaging apps do this. In these fields, suggestions and autocorrect still work, but nothing you type is added to learned words, word frequencies, next-word predictions or Japanese conversion history. Whether a field carries this flag is up to the app.
+Apps can ask keyboards not to learn from a field (Android's `IME_FLAG_NO_PERSONALIZED_LEARNING`). Private browser tabs and "incognito keyboard" options in messaging apps do this. In these fields, suggestions and autocorrect still work, but nothing you type is added to learned words, word frequencies, next-word predictions or Japanese conversion history, and emoji you pick there are not added to your recent emoji. Whether a field carries this flag is up to the app.
 
 ## Data Retention
 

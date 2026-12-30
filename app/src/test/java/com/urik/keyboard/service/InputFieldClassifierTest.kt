@@ -246,4 +246,31 @@ class InputFieldClassifierTest {
         )
         assertFalse(InputFieldClassifier.classify(info).isSuggestionsDisabled)
     }
+
+    @Test
+    fun `classify no personalized learning flag sets isPersonalizedLearningDisabled`() {
+        val info = createEditorInfo(imeOptions = EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING)
+
+        val result = InputFieldClassifier.classify(info)
+
+        assertTrue(result.isPersonalizedLearningDisabled)
+        assertFalse(result.isSecureField)
+    }
+
+    @Test
+    fun `classify no personalized learning combined with action keeps both`() {
+        val info = createEditorInfo(
+            imeOptions = EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING or EditorInfo.IME_ACTION_SEND
+        )
+
+        val result = InputFieldClassifier.classify(info)
+
+        assertTrue(result.isPersonalizedLearningDisabled)
+    }
+
+    @Test
+    fun `classify without flag allows personalized learning`() {
+        assertFalse(InputFieldClassifier.classify(createEditorInfo()).isPersonalizedLearningDisabled)
+        assertFalse(InputFieldClassifier.classify(null).isPersonalizedLearningDisabled)
+    }
 }

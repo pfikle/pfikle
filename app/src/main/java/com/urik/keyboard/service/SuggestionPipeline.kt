@@ -183,7 +183,7 @@ class SuggestionPipeline(
 
     suspend fun learnWordAndInvalidateCache(word: String, inputMethod: InputMethod): Boolean = try {
         val settings = textInputProcessor.getCurrentSettings()
-        if (!settings.isWordLearningEnabled) {
+        if (!settings.isWordLearningEnabled || state.isPersonalizedLearningDisabled) {
             return true
         }
 
@@ -214,6 +214,10 @@ class SuggestionPipeline(
     }
 
     internal fun recordWordUsage(word: String) {
+        if (state.isPersonalizedLearningDisabled) {
+            state.lastCommittedWord = word
+            return
+        }
         try {
             val currentLanguage = languageManager.currentLanguage.value
             wordFrequencyRepository.incrementFrequency(word, currentLanguage)
@@ -356,9 +360,11 @@ class SuggestionPipeline(
                     val isAutocorrectUndo = replacementState.committedWord != replacementState.originalWord
                     if (isAutocorrectUndo) {
                         learnWordAndInvalidateCache(selectedSuggestion, InputMethod.TYPED)
-                        val currentLanguage = languageManager.currentLanguage.value
-                        wordFrequencyRepository.incrementFrequency(selectedSuggestion, currentLanguage)
-                        wordFrequencyRepository.incrementFrequency(selectedSuggestion, currentLanguage)
+                        if (!state.isPersonalizedLearningDisabled) {
+                            val currentLanguage = languageManager.currentLanguage.value
+                            wordFrequencyRepository.incrementFrequency(selectedSuggestion, currentLanguage)
+                            wordFrequencyRepository.incrementFrequency(selectedSuggestion, currentLanguage)
+                        }
                     } else {
                         recordWordUsage(selectedSuggestion)
                     }

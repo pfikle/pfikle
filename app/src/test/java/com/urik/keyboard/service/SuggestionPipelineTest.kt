@@ -526,4 +526,64 @@ class SuggestionPipelineTest {
 
         assertEquals(emptyList<String>(), capturedSuggestions)
     }
+
+    @Test
+    fun `no personalized learning field skips learning on autocorrect undo`() = runTest(testDispatcher) {
+        inputState.isPersonalizedLearningDisabled = true
+        val replacementState = PostCommitReplacementState(
+            originalWord = "teh",
+            committedWord = "the"
+        )
+        whenever(mockIc.getTextBeforeCursor(4, 0)).thenReturn("the ")
+        whenever(mockTextInputProcessor.getCurrentSettings()).thenReturn(
+            com.urik.keyboard.settings.KeyboardSettings()
+        )
+        whenever(mockSpellCheckManager.isWordInDictionary(any())).thenReturn(false)
+
+        pipeline.coordinatePostCommitReplacement(
+            selectedSuggestion = "teh",
+            replacementState = replacementState,
+            checkAutoCapitalization = {}
+        )
+
+        verify(mockWordLearningEngine, never()).learnWord(any(), any())
+        verify(mockWordFrequencyRepository, never()).incrementFrequency(any(), any())
+        verify(mockIc).commitText("teh ", 1)
+    }
+
+    @Test
+    fun `no personalized learning field skips learnWordAndInvalidateCache`() = runTest(testDispatcher) {
+        inputState.isPersonalizedLearningDisabled = true
+        whenever(mockTextInputProcessor.getCurrentSettings()).thenReturn(
+            com.urik.keyboard.settings.KeyboardSettings()
+        )
+        whenever(mockSpellCheckManager.isWordInDictionary(any())).thenReturn(false)
+
+        pipeline.learnWordAndInvalidateCache("secretword", InputMethod.TYPED)
+
+        verify(mockWordLearningEngine, never()).learnWord(any(), any())
+        verify(mockWordFrequencyRepository, never()).incrementFrequency(any(), any())
+    }
+
+    @Test
+    fun `no personalized learning field records no frequency or bigram`() {
+        inputState.isPersonalizedLearningDisabled = true
+        inputState.lastCommittedWord = "hello"
+
+        pipeline.recordWordUsage("world")
+
+        verify(mockWordFrequencyRepository, never()).incrementFrequency(any(), any())
+        verify(mockWordFrequencyRepository, never()).recordBigram(any(), any(), any())
+        assertEquals("world", inputState.lastCommittedWord)
+    }
+
+    @Test
+    fun `ordinary field still records frequency and bigram`() {
+        inputState.lastCommittedWord = "hello"
+
+        pipeline.recordWordUsage("world")
+
+        verify(mockWordFrequencyRepository).incrementFrequency("world", "en")
+        verify(mockWordFrequencyRepository).recordBigram("hello", "world", "en")
+    }
 }

@@ -16,6 +16,7 @@ Divergence point: Urik commit [`d096280`](https://github.com/urikdev/Urik/commit
 - **Password-manager autofill strip did not come back after a field was emptied** (2026-11-04, `a76d306`). After typing in a field and deleting everything, the strip stayed hidden. It now returns when the field is empty again.
 - **In-app licence notices were incomplete** (2026-12-23). Settings → Open Source Licenses showed shortened licence summaries without copyright lines and omitted the Japanese dictionary data and the Material icons. It now shows each component's copyright, the full licence texts (copied at build time from `LICENSE`, `NOTICE` and `third_party/licenses/`) and the GPL notice. Dictionary Data now credits Mozc/IPAdic, and About now shows the modification notice and the no-warranty statement that GPLv3 asks for.
 - **Copied passwords were saved in clipboard history** (2026-12-29). Password managers mark copied passwords and one-time codes as sensitive (Android 13+), but clipboard history stored them anyway. Clips marked sensitive are now skipped.
+- **Words typed in private and incognito fields were learned** (2026-12-29). Apps such as private browser tabs, and messaging apps with an "incognito keyboard" option, ask keyboards not to learn (`IME_FLAG_NO_PERSONALIZED_LEARNING`), but the flag was ignored. In those fields pfikle no longer stores learned words, word frequencies, next-word pairs or Japanese conversion choices; suggestions still work.
 
 ### Added
 

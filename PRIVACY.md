@@ -121,6 +121,7 @@ pfikle installs as its own app (`org.pfikle.keyboard`), separate from Urik. It c
 - Pin status (if you manually pin items)
 
 **What We Don't Store:**
+- Clips the copying app marked sensitive. Password managers mark copied passwords and one-time codes this way (supported on Android 13 and later); pfikle skips those clips entirely
 - Which app copied the text
 - Context or surrounding content
 - Your location when copying
@@ -132,7 +133,7 @@ pfikle installs as its own app (`org.pfikle.keyboard`), separate from Urik. It c
 **Monitoring Behavior:**
 - **Enabled by default** on first install (opt-out model — you must disable it in settings if you do not want clipboard monitoring)
 - Monitors all clipboard activity system-wide (not limited to keyboard input)
-- Stores text copied from any app (web browser, messaging, password managers, etc.)
+- Stores text copied from any app (web browser, messaging, etc.), except clips marked sensitive
 - Starts monitoring immediately when keyboard is installed
 - Informational screen shown when you first access clipboard history (long-press symbols key)
 

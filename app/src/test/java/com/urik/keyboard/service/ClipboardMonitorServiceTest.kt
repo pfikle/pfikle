@@ -5,6 +5,7 @@ package com.urik.keyboard.service
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.os.PersistableBundle
 import androidx.test.core.app.ApplicationProvider
 import com.urik.keyboard.data.ClipboardRepository
 import com.urik.keyboard.settings.KeyboardSettings
@@ -146,5 +147,40 @@ class ClipboardMonitorServiceTest {
         service.onClipboardChanged()
 
         verify(repo, never()).addItem(any())
+    }
+
+    private fun setClipWithSensitiveFlag(text: String, sensitive: Boolean) {
+        val clip = ClipData.newPlainText("label", text)
+        clip.description.extras = PersistableBundle().apply {
+            putBoolean("android.content.extra.IS_SENSITIVE", sensitive)
+        }
+        clipboardManager.setPrimaryClip(clip)
+    }
+
+    @Test
+    fun `clip marked sensitive is not stored`() = runTest {
+        setClipWithSensitiveFlag("correct-horse-battery-staple", sensitive = true)
+        service.onClipboardChanged()
+
+        verify(repo, never()).addItem(any())
+    }
+
+    @Test
+    fun `clip with sensitive flag false is stored`() = runTest {
+        setClipWithSensitiveFlag("ordinary text", sensitive = false)
+        service.onClipboardChanged()
+
+        verify(repo, times(1)).addItem("ordinary text")
+    }
+
+    @Test
+    fun `ordinary clip after a sensitive one is stored`() = runTest {
+        setClipWithSensitiveFlag("hunter2", sensitive = true)
+        service.onClipboardChanged()
+        setClip("meeting at noon")
+        service.onClipboardChanged()
+
+        verify(repo, never()).addItem("hunter2")
+        verify(repo, times(1)).addItem("meeting at noon")
     }
 }

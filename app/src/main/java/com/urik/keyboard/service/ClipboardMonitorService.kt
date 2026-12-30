@@ -1,5 +1,6 @@
 package com.urik.keyboard.service
 
+import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import com.urik.keyboard.data.ClipboardRepository
@@ -18,7 +19,8 @@ import kotlinx.coroutines.launch
 /**
  * Monitors system clipboard for changes and stores text history.
  *
- * Stores all text copied by user. User manually deletes unwanted items.
+ * Stores text copied by user. User manually deletes unwanted items.
+ * Clips marked sensitive (passwords and codes copied from password managers) are never stored.
  * Privacy-focused: Never syncs to cloud, stays local only.
  */
 @Singleton
@@ -72,6 +74,15 @@ constructor(
         }
     }
 
+    /**
+     * True when the app that copied the clip marked it sensitive. Password managers set this
+     * flag when copying passwords and one-time codes. Android 13 added the constant
+     * [android.content.ClipDescription.EXTRA_IS_SENSITIVE]; the key is read by name so clips
+     * flagged on older Android versions are skipped too.
+     */
+    private fun isSensitive(clip: ClipData): Boolean =
+        clip.description?.extras?.getBoolean(EXTRA_IS_SENSITIVE, false) == true
+
     @androidx.annotation.VisibleForTesting
     internal fun onClipboardChanged() {
         applicationScope.launch {
@@ -81,6 +92,7 @@ constructor(
 
                 val clip = clipboardManager?.primaryClip
                 if (clip == null || clip.itemCount == 0) return@launch
+                if (isSensitive(clip)) return@launch
 
                 val item = clip.getItemAt(0)
                 val text = item.text?.toString()
@@ -103,5 +115,9 @@ constructor(
                 )
             }
         }
+    }
+
+    private companion object {
+        const val EXTRA_IS_SENSITIVE = "android.content.extra.IS_SENSITIVE"
     }
 }

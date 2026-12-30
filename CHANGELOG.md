@@ -24,6 +24,7 @@ Divergence point: Urik commit [`d096280`](https://github.com/urikdev/Urik/commit
 
 ### Added
 
+- **Privacy check for release builds** (2026-12-30). `scripts/verify-privacy.py` reads the release APK's manifest and the release dependency list, and fails if pfikle gains a permission (such as `INTERNET`), a component other apps can reach, backups, cleartext traffic, a debuggable flag, EmojiCompat's font-download initializer, or a networking, analytics, crash-reporting, advertising or Google Play Services library. CI runs it on every push to `main` and in the release workflow.
 - **Diagnostic typing recorder for development** (2026-11-04, `e209219`; release stub committed 2026-12-15, `958e6be`). A separate `diagnostic` build type can record keyboard input events to a local file for debugging. It is off by default, skips secure fields, switches itself off after 4 hours, and is absent from `debug` and `release` builds; `scripts/verify-no-recorder.sh` checks every release APK in CI. See the README.
 
 ### Documentation

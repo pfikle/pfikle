@@ -19,6 +19,7 @@ import org.junit.Test
 import org.mockito.kotlin.any
 import org.mockito.kotlin.eq
 import org.mockito.kotlin.mock
+import org.mockito.kotlin.never
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
 
@@ -120,5 +121,26 @@ class RecentEmojiProviderTest {
         val result = provider.getRecentEmojiList()
 
         assertEquals(50, result.size)
+    }
+
+    @Test
+    fun `picks are not saved while recording is paused`() = runTest {
+        provider.isRecordingPaused = true
+
+        provider.recordSelection("\uD83D\uDE00")
+
+        assertEquals(emptyList<String>(), provider.getRecentEmojiList())
+        verify(editor, never()).putString(any(), any())
+    }
+
+    @Test
+    fun `picks are saved again once recording resumes`() = runTest {
+        provider.isRecordingPaused = true
+        provider.recordSelection("\uD83D\uDE00")
+        provider.isRecordingPaused = false
+
+        provider.recordSelection("\uD83D\uDE01")
+
+        assertEquals(listOf("\uD83D\uDE01"), provider.getRecentEmojiList())
     }
 }

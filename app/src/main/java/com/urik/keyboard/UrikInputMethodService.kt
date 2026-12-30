@@ -909,7 +909,7 @@ open class UrikInputMethodService :
     ) {
         val panel = clipboardPanel ?: return
         withContext(Dispatchers.Main) {
-            if (panel.isShowing) {
+            if (panel.isShowingContent) {
                 panel.refreshContent(pinnedItems, recentItems)
             } else {
                 panel.showClipboardContent(

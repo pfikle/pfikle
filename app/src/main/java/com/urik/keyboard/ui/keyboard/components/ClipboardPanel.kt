@@ -128,6 +128,10 @@ class ClipboardPanel(context: Context, private val themeManager: ThemeManager) :
     val isShowing: Boolean
         get() = isVisible
 
+    /** True only when the history list is on screen, not the opt-in screen. */
+    val isShowingContent: Boolean
+        get() = isVisible && clipboardContentScreen.isVisible
+
     private enum class Tab {
         PINNED,
         RECENT

@@ -45,7 +45,9 @@ class ClipboardMonitorServiceTest {
         clipboardManager = context.getSystemService(ClipboardManager::class.java)
         repo = mock()
         settings = mock()
-        whenever(settings.settings).thenReturn(flowOf(KeyboardSettings(clipboardEnabled = true)))
+        whenever(settings.settings).thenReturn(
+            flowOf(KeyboardSettings(clipboardEnabled = true, clipboardOptedIn = true))
+        )
         runBlocking { whenever(repo.addItem(any())).thenReturn(Result.success(Unit)) }
         service = ClipboardMonitorService(
             context = context,
@@ -182,5 +184,17 @@ class ClipboardMonitorServiceTest {
 
         verify(repo, never()).addItem("hunter2")
         verify(repo, times(1)).addItem("meeting at noon")
+    }
+
+    @Test
+    fun `nothing is stored until the user opts in`() = runTest {
+        whenever(settings.settings).thenReturn(
+            flowOf(KeyboardSettings(clipboardEnabled = true, clipboardOptedIn = false))
+        )
+
+        setClip("copied before opting in")
+        service.onClipboardChanged()
+
+        verify(repo, never()).addItem(any())
     }
 }

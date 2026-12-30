@@ -2,10 +2,12 @@ package com.urik.keyboard
 
 import android.app.Application
 import android.database.sqlite.SQLiteDatabaseCorruptException
+import com.urik.keyboard.data.ClipboardRepository
 import com.urik.keyboard.data.database.KeyboardDatabase
 import com.urik.keyboard.di.ApplicationScope
 import com.urik.keyboard.di.DatabaseModule
 import com.urik.keyboard.service.ClipboardMonitorService
+import com.urik.keyboard.service.ClipboardRetentionManager
 import com.urik.keyboard.settings.SettingsRepository
 import com.urik.keyboard.utils.ErrorLogger
 import dagger.hilt.android.HiltAndroidApp
@@ -18,13 +20,20 @@ import net.zetetic.database.sqlcipher.SQLiteNotADatabaseException
 
 /**
  * SQLCipher is loaded before any database access (must precede Room init).
- * Clipboard monitoring runs independently of keyboard visibility for complete capture.
+ * Clipboard history records only after the user opts in, and runs independently of keyboard
+ * visibility. While it is off, any stored history is deleted.
  * Exception handler logs to local file only — no user data captured.
  */
 @HiltAndroidApp
 class UrikApplication : Application() {
     @Inject
     lateinit var clipboardMonitorService: ClipboardMonitorService
+
+    @Inject
+    lateinit var clipboardRetentionManager: ClipboardRetentionManager
+
+    @Inject
+    lateinit var clipboardRepository: ClipboardRepository
 
     @Inject
     lateinit var settingsRepository: SettingsRepository
@@ -77,6 +86,7 @@ class UrikApplication : Application() {
         }
 
         observeClipboardSettings()
+        clipboardRetentionManager.start()
     }
 
     /**
@@ -111,6 +121,7 @@ class UrikApplication : Application() {
                         clipboardMonitorService.startMonitoring()
                     } else {
                         clipboardMonitorService.stopMonitoring()
+                        clipboardRepository.deleteAll()
                     }
                 }
         }

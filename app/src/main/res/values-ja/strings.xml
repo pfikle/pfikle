@@ -343,7 +343,6 @@
     <string name="clipboard_panel_empty">クリップボード履歴はありません</string>
     <string name="clipboard_panel_delete_all">すべて削除</string>
     <string name="clipboard_panel_delete_all_confirm">ピン留めされていないクリップボードの項目をすべて削除しますか？</string>
-    <string name="clipboard_consent_message">pfikleはクリップボードの内容を無期限に読み取り・保存できます。不要な場合は設定でクリップボード履歴をオフにしてください。</string>
     <string name="clipboard_panel_close">クリップボードを閉じる</string>
 
     <!-- Clipboard Accessibility -->

@@ -190,8 +190,13 @@
     <string name="privacy_settings_keystore_api27_title">Encryption: Reduced Lock Protection</string>
     <string name="privacy_settings_keystore_api27_summary">This device runs Android 7.1 or earlier. The database key cannot be restricted to unlocked-device-only access on this Android version, so learned words may be accessible while the device is locked. Upgrading to Android 9.0 or later enables full lock-screen protection.</string>
     <string name="privacy_settings_clipboard_history">Clipboard History</string>
-    <string name="privacy_settings_clipboard_history_on">Clipboard history enabled</string>
-    <string name="privacy_settings_clipboard_history_off">Clipboard history disabled</string>
+    <string name="privacy_settings_clipboard_history_on">On. Keeps what you copy, on this phone only</string>
+    <string name="privacy_settings_clipboard_history_off">Off. pfikle does not read your clipboard</string>
+    <string name="privacy_settings_clipboard_retention" translatable="false">Delete unpinned clipboard items</string>
+    <string name="clipboard_retention_one_hour" translatable="false">After 1 hour</string>
+    <string name="clipboard_retention_one_day" translatable="false">After 24 hours</string>
+    <string name="clipboard_retention_seven_days" translatable="false">After 7 days</string>
+    <string name="clipboard_retention_restart_only" translatable="false">Only when the phone restarts</string>
     <string name="privacy_settings_clear_learned_words">Clear Learned Words</string>
     <string name="privacy_settings_clear_learned_words_summary">Remove all learned vocabulary</string>
     <string name="privacy_settings_clear_learned_words_confirm">Clear all learned words? This cannot be undone.</string>
@@ -358,7 +363,10 @@
     <string name="clipboard_panel_empty">No clipboard history</string>
     <string name="clipboard_panel_delete_all">Delete All</string>
     <string name="clipboard_panel_delete_all_confirm">Delete all unpinned clipboard items?</string>
-    <string name="clipboard_consent_message">pfikle can read and store clipboard contents indefinitely. If you do not want this, go to settings and turn off clipboard history.</string>
+    <string name="clipboard_optin_title" translatable="false">Keep a clipboard history?</string>
+    <string name="clipboard_optin_message" translatable="false">pfikle can remember the last 100 things you copy, so you can paste something from earlier, not just the last thing you copied.\n\nWhat that means for you:\n• Everything you copy is saved on this phone: addresses, messages, links, codes.\n• Unpinned items are deleted after 1 hour and whenever your phone restarts. You can change the time in Settings. Pin anything you want to keep.\n• It\'s encrypted and never leaves your phone.\n• Anyone using your unlocked phone can open the history from the keyboard.\n• Passwords copied from a password manager are skipped (Android 13 and later).\n\nYou can turn this off any time in Settings → Privacy &amp; Data. Turning it off deletes the whole history.</string>
+    <string name="clipboard_optin_accept" translatable="false">Turn on</string>
+    <string name="clipboard_optin_decline" translatable="false">Not now</string>
     <string name="clipboard_panel_close">Close clipboard</string>
 
     <!-- Clipboard Accessibility -->

@@ -309,6 +309,45 @@ class ClipboardDaoTest {
         assertEquals("old pinned", pinned[0].content)
     }
 
+    @Test
+    fun `deleteAll removes pinned and unpinned items`() = runTest {
+        dao.insert(createTestItem("pinned", isPinned = true))
+        dao.insert(createTestItem("unpinned"))
+
+        dao.deleteAll()
+
+        assertEquals(0, dao.getCount())
+    }
+
+    @Test
+    fun `getOldestUnpinnedTimestamp ignores pinned items`() = runTest {
+        dao.insert(createTestItem("old pinned", timestamp = 100, isPinned = true))
+        dao.insert(createTestItem("newer unpinned", timestamp = 500))
+        dao.insert(createTestItem("older unpinned", timestamp = 300))
+
+        assertEquals(300L, dao.getOldestUnpinnedTimestamp())
+    }
+
+    @Test
+    fun `getOldestUnpinnedTimestamp is null when nothing is unpinned`() = runTest {
+        dao.insert(createTestItem("pinned", timestamp = 100, isPinned = true))
+
+        assertEquals(null, dao.getOldestUnpinnedTimestamp())
+    }
+
+    @Test
+    fun `unpinAndTouch unpins and restarts the expiry clock`() = runTest {
+        val id = dao.insert(createTestItem("kept for a week", timestamp = 100, isPinned = true))
+
+        dao.unpinAndTouch(id, now = 9_000)
+        dao.deleteExpired(expiryTimestamp = 5_000)
+
+        val recent = dao.getRecentItems(limit = 100)
+        assertEquals(1, recent.size)
+        assertEquals(9_000L, recent[0].timestamp)
+        assertEquals(false, recent[0].isPinned)
+    }
+
     /**
      * Creates test clipboard item with defaults.
      */

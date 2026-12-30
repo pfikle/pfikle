@@ -88,7 +88,7 @@ constructor(
         applicationScope.launch {
             try {
                 val settings = settingsRepository.settings.first()
-                if (!settings.clipboardEnabled) return@launch
+                if (!settings.isClipboardFullyActive) return@launch
 
                 val clip = clipboardManager?.primaryClip
                 if (clip == null || clip.itemCount == 0) return@launch

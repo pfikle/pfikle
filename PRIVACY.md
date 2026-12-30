@@ -130,17 +130,23 @@ pfikle installs as its own app (`org.pfikle.keyboard`), separate from Urik. It c
 
 **Encryption:** Same AES-256 encryption as learned words. The encryption key is stored in the Android Keystore and protected by your device lock screen.
 
-**Monitoring Behavior:**
-- **Enabled by default** on first install (opt-out model — you must disable it in settings if you do not want clipboard monitoring)
-- Monitors all clipboard activity system-wide (not limited to keyboard input)
-- Stores text copied from any app (web browser, messaging, etc.), except clips marked sensitive
-- Starts monitoring immediately when keyboard is installed
-- Informational screen shown when you first access clipboard history (long-press symbols key)
+**Opt-in:**
+- **Off until you turn it on.** pfikle does not read the clipboard until you choose **Turn on**, either on the screen shown when you first long-press the symbols key or after switching on Settings → Privacy & Data → Clipboard History. That screen explains what is kept, for how long, and who can see it.
+- Choosing **Not now** leaves it off and hides the clipboard shortcut; you can turn it on later in Settings.
+- Importing a settings file never turns clipboard history on. The opt-in is always your choice on the device.
+- Once on, it records text copied in any app (web browser, messaging, etc.), not only text typed with pfikle, except clips marked sensitive.
+
+**Automatic deletion:**
+- Unpinned items are deleted when they reach the age you choose in Settings → Privacy & Data → Delete unpinned clipboard items: **after 1 hour (the default)**, after 24 hours, after 7 days, or only when the phone restarts. An unpinned item's clock restarts when you unpin it.
+- Unpinned items are also deleted **whenever the phone restarts**, whatever that setting is.
+- Expired items are never shown. If the phone is asleep when an item expires, it is deleted the next time the keyboard runs.
+- Turning clipboard history off deletes the whole history, pinned items included.
+- Deleted items are removed from the database; until that space is reused, the old content may remain on storage, but only in encrypted form.
 
 **Limitations:**
 - Text truncated to 100,000 characters (approximately 100KB)
 - Maximum 100 unpinned items (oldest automatically deleted)
-- Pinned items never auto-deleted
+- Pinned items are kept until you unpin or delete them, or turn clipboard history off
 - Only stores text content (ignores images, files, etc.)
 - Duplicate detection prevents storing identical consecutive copies
 
@@ -149,10 +155,11 @@ pfikle installs as its own app (`org.pfikle.keyboard`), separate from Urik. It c
 - **Pin items:** Tap pin icon to prevent auto-deletion
 - **Delete individual items:** Tap × button
 - **Delete all unpinned items:** Tap "Delete All" button in Recent tab
-- **Disable monitoring completely:** Settings → Privacy & Data → Clipboard History (toggle off)
+- **Choose how long unpinned items are kept:** Settings → Privacy & Data → Delete unpinned clipboard items
+- **Turn clipboard history off (deletes it all):** Settings → Privacy & Data → Clipboard History (toggle off)
 - **Clear all clipboard data:** Settings → Privacy & Data → Clear All Data
 
-**Important:** Clipboard monitoring captures text from all apps, including sensitive data if you copy passwords, credit card numbers, or private messages. While stored encrypted, consider disabling the feature if you frequently copy sensitive information. The keyboard cannot distinguish between sensitive and non-sensitive clipboard content.
+**Important:** Once turned on, clipboard history keeps text you copy in any app, which can include credit card numbers, addresses or private messages. Passwords and codes that a password manager marks as sensitive are skipped on Android 13 and later; other apps and older Android versions may not mark them, and pfikle cannot recognise sensitive text on its own. Anyone using your unlocked phone can open the history from the keyboard.
 
 ### 3. Recent Emoji Selections (Not Encrypted)
 
@@ -323,11 +330,11 @@ Number-only fields (e.g., OTP codes, calculators) use a direct-commit mode that 
     - Uninstall app: Automatically deletes all data (learned words, frequencies, and bigrams)
 
 ### Clipboard History
-- **Retention:** Indefinite for pinned items; unpinned items auto-deleted after 100 items reached (oldest first)
+- **Retention:** Unpinned items: deleted after 1 hour by default (24 hours, 7 days, or restart only, if you choose), at every phone restart, and once 100 newer items exist. Pinned items: kept until you unpin or delete them. Everything is deleted when you turn clipboard history off
 - **Deletion Options:**
     - Delete individual items: Long-press symbols key → tap × button
     - Delete all unpinned items: Long-press symbols key → Recent tab → Delete All
-    - Disable monitoring: Settings → Privacy & Data → Clipboard History (toggle off)
+    - Turn off clipboard history (deletes it all): Settings → Privacy & Data → Clipboard History (toggle off)
     - Clear all clipboard data: Settings → Privacy & Data → Clear All Data
     - Uninstall app: Automatically deletes all data
 
@@ -407,7 +414,7 @@ You have the right to:
     - **Note:** Exported files are not encrypted. Store securely if they contain sensitive words.
 
 5. **Withdraw Consent**
-    - Disable clipboard monitoring: Settings → Privacy & Data → Clipboard History (toggle off)
+    - Turn off clipboard history (also deletes it): Settings → Privacy & Data → Clipboard History (toggle off)
     - Disable word learning: Settings → Typing Behavior → Disable "Learn Words"
     - Disable spell check: Settings → Typing Behavior → Disable "Spell Check"
 
@@ -518,10 +525,10 @@ Under GDPR Article 6, our legal bases for processing your personal data are:
     - Word learning: By using the keyboard with word learning enabled
     - Word frequency tracking: By using the keyboard with word learning enabled
     - Bigram prediction: By using the keyboard with word learning enabled
-    - Clipboard monitoring: By continuing to use the keyboard after first install with clipboard monitoring enabled by default (opt-out consent model)
+    - Clipboard history: Only after you explicitly choose **Turn on** (opt-in). It is off on a new install
 2. **Legitimate Interest (Article 6(1)(f)):** We have a legitimate interest in processing error logs to maintain and improve the keyboard
 
-You can withdraw consent at any time by disabling clipboard monitoring, disabling word learning in settings, or uninstalling the app.
+You can withdraw consent at any time by turning off clipboard history, disabling word learning in settings, or uninstalling the app.
 
 ## Contact Us
 

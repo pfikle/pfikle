@@ -155,6 +155,9 @@ open class UrikInputMethodService :
     lateinit var clipboardMonitorService: ClipboardMonitorService
 
     @Inject
+    lateinit var clipboardRetentionManager: com.urik.keyboard.service.ClipboardRetentionManager
+
+    @Inject
     lateinit var emojiSearchManager: EmojiSearchManager
 
     @Inject
@@ -864,15 +867,24 @@ open class UrikInputMethodService :
                         keyboardHeight
                     )
 
-                if (!settings.clipboardConsentShown) {
-                    panel.showConsentScreen {
-                        serviceScope.launch {
-                            settingsRepository.updateClipboardConsentShown(true)
-                            clipboardMonitorService.startMonitoring()
-                            clipboardCoordinator.loadAndDisplayContent()
+                if (!settings.clipboardOptedIn) {
+                    panel.showConsentScreen(
+                        onAccepted = {
+                            serviceScope.launch {
+                                settingsRepository.updateClipboardOptedIn(true)
+                                clipboardCoordinator.loadAndDisplayContent()
+                            }
+                        },
+                        onDeclined = {
+                            serviceScope.launch {
+                                settingsRepository.updateClipboardEnabled(false)
+                                dismissClipboardPanel()
+                            }
                         }
-                    }
+                    )
                 } else {
+                    clipboardRetentionManager.clearIfRebooted()
+                    clipboardRetentionManager.purgeExpired()
                     clipboardCoordinator.loadAndDisplayContent()
                 }
             } catch (e: Exception) {
@@ -897,7 +909,7 @@ open class UrikInputMethodService :
     ) {
         val panel = clipboardPanel ?: return
         withContext(Dispatchers.Main) {
-            if (panel.isShowing) {
+            if (panel.isShowingContent) {
                 panel.refreshContent(pinnedItems, recentItems)
             } else {
                 panel.showClipboardContent(

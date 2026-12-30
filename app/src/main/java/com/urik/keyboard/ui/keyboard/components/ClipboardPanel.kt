@@ -23,6 +23,7 @@ import com.urik.keyboard.theme.ThemeManager
 @SuppressLint("ViewConstructor")
 class ClipboardPanel(context: Context, private val themeManager: ThemeManager) : FrameLayout(context) {
     private var onConsentAccepted: (() -> Unit)? = null
+    private var onConsentDeclined: (() -> Unit)? = null
     private var onItemSelected: ((String) -> Unit)? = null
     private var onItemPinToggled: ((ClipboardItem) -> Unit)? = null
     private var onItemDeleted: ((ClipboardItem) -> Unit)? = null
@@ -127,6 +128,10 @@ class ClipboardPanel(context: Context, private val themeManager: ThemeManager) :
     val isShowing: Boolean
         get() = isVisible
 
+    /** True only when the history list is on screen, not the opt-in screen. */
+    val isShowingContent: Boolean
+        get() = isVisible && clipboardContentScreen.isVisible
+
     private enum class Tab {
         PINNED,
         RECENT
@@ -224,30 +229,54 @@ class ClipboardPanel(context: Context, private val themeManager: ThemeManager) :
         pinnedListContainer.addView(pinnedList)
         recentListContainer.addView(recentList)
 
+        val consentPadding = (16 * density).toInt()
+        val consentTitle =
+            TextView(context).apply {
+                text = context.getString(R.string.clipboard_optin_title)
+                setTextColor(themeManager.currentTheme.value.colors.keyTextCharacter)
+                textSize = 16f
+                setTypeface(typeface, android.graphics.Typeface.BOLD)
+                setPadding(consentPadding, 0, consentPadding, consentPadding / 2)
+            }
+
         val consentMessage =
             TextView(context).apply {
-                text = context.getString(R.string.clipboard_consent_message)
+                text = context.getString(R.string.clipboard_optin_message)
                 setTextColor(themeManager.currentTheme.value.colors.keyTextCharacter)
                 textSize = 14f
-                gravity = Gravity.CENTER
-                val padding = (16 * density).toInt()
-                setPadding(padding, padding, padding, padding)
+                setPadding(consentPadding, 0, consentPadding, 0)
             }
 
-        val acceptButton =
-            Button(context).apply {
-                text = context.getString(android.R.string.ok)
-                setTextColor(themeManager.currentTheme.value.colors.keyTextAction)
-                background = createButtonBackground()
-                val padding = (16 * density).toInt()
-                setPadding(padding, padding, padding, padding)
-                setOnClickListener {
-                    onConsentAccepted?.invoke()
+        val consentMessageScroll =
+            ScrollView(context).apply {
+                addView(consentMessage)
+                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f)
+            }
+
+        fun consentButton(label: Int, onClick: () -> Unit) = Button(context).apply {
+            text = context.getString(label)
+            setTextColor(themeManager.currentTheme.value.colors.keyTextAction)
+            background = createButtonBackground()
+            setPadding(consentPadding, consentPadding / 2, consentPadding, consentPadding / 2)
+            layoutParams =
+                LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                    marginStart = consentPadding / 2
+                    marginEnd = consentPadding / 2
                 }
+            setOnClickListener { onClick() }
+        }
+
+        val consentButtons =
+            LinearLayout(context).apply {
+                orientation = LinearLayout.HORIZONTAL
+                setPadding(0, consentPadding / 2, 0, 0)
+                addView(consentButton(R.string.clipboard_optin_decline) { onConsentDeclined?.invoke() })
+                addView(consentButton(R.string.clipboard_optin_accept) { onConsentAccepted?.invoke() })
             }
 
-        consentScreen.addView(consentMessage)
-        consentScreen.addView(acceptButton)
+        consentScreen.addView(consentTitle)
+        consentScreen.addView(consentMessageScroll)
+        consentScreen.addView(consentButtons)
 
         clipboardContentScreen.addView(tabContainer)
         clipboardContentScreen.addView(pinnedListContainer)
@@ -312,8 +341,10 @@ class ClipboardPanel(context: Context, private val themeManager: ThemeManager) :
         }
     }
 
-    fun showConsentScreen(onAccepted: () -> Unit) {
+    /** Shows the clipboard history opt-in screen: [onAccepted] turns history on, [onDeclined] leaves it off. */
+    fun showConsentScreen(onAccepted: () -> Unit, onDeclined: () -> Unit) {
         this.onConsentAccepted = onAccepted
+        this.onConsentDeclined = onDeclined
         consentScreen.isVisible = true
         clipboardContentScreen.isVisible = false
         visibility = VISIBLE
@@ -348,6 +379,7 @@ class ClipboardPanel(context: Context, private val themeManager: ThemeManager) :
         returnItemViewsToPool()
         visibility = GONE
         onConsentAccepted = null
+        onConsentDeclined = null
         onItemSelected = null
         onItemPinToggled = null
         onItemDeleted = null

@@ -19,11 +19,13 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.SwitchPreferenceCompat
 import com.urik.keyboard.R
 import com.urik.keyboard.data.database.DatabaseSecurityManager
+import com.urik.keyboard.settings.ClipboardRetention
 import com.urik.keyboard.settings.SettingsEventHandler
 import com.urik.keyboard.settings.learnedwords.LearnedWordsFragment
 import com.urik.keyboard.utils.ErrorLogger
@@ -41,6 +43,8 @@ class PrivacyDataFragment : PreferenceFragmentCompat() {
     private lateinit var viewModel: PrivacyDataViewModel
     private lateinit var eventHandler: SettingsEventHandler
     private lateinit var clipboardPref: SwitchPreferenceCompat
+    private lateinit var clipboardRetentionPref: ListPreference
+    private var clipboardOptedIn = false
     private var exportErrorLogPref: Preference? = null
 
     private val exportLauncher =
@@ -129,6 +133,17 @@ class PrivacyDataFragment : PreferenceFragmentCompat() {
                 summaryOff = resources.getString(R.string.privacy_settings_clipboard_history_off)
             }
         screen.addPreference(clipboardPref)
+
+        clipboardRetentionPref =
+            ListPreference(context).apply {
+                key = "clipboard_retention"
+                isPersistent = false
+                title = resources.getString(R.string.privacy_settings_clipboard_retention)
+                entries = ClipboardRetention.entries.map { resources.getString(it.displayNameRes) }.toTypedArray()
+                entryValues = ClipboardRetention.entries.map { it.name }.toTypedArray()
+                summaryProvider = ListPreference.SimpleSummaryProvider.getInstance()
+            }
+        screen.addPreference(clipboardRetentionPref)
 
         val clearLearnedPref =
             Preference(context).apply {
@@ -243,7 +258,18 @@ class PrivacyDataFragment : PreferenceFragmentCompat() {
         super.onViewCreated(view, savedInstanceState)
 
         clipboardPref.setOnPreferenceChangeListener { _, newValue ->
-            viewModel.updateClipboardEnabled(newValue as Boolean)
+            when {
+                newValue != true -> viewModel.setClipboardHistory(false)
+                clipboardOptedIn -> viewModel.setClipboardHistory(true)
+                else -> showClipboardOptInDialog()
+            }
+            false
+        }
+
+        clipboardRetentionPref.setOnPreferenceChangeListener { _, newValue ->
+            ClipboardRetention.entries.firstOrNull { it.name == newValue }?.let {
+                viewModel.updateClipboardRetention(it)
+            }
             true
         }
 
@@ -251,7 +277,10 @@ class PrivacyDataFragment : PreferenceFragmentCompat() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
                     viewModel.uiState.collect { state ->
-                        clipboardPref.isChecked = state.clipboardEnabled
+                        clipboardPref.isChecked = state.clipboardActive
+                        clipboardOptedIn = state.clipboardOptedIn
+                        clipboardRetentionPref.value = state.clipboardRetention.name
+                        clipboardRetentionPref.isEnabled = state.clipboardActive
                     }
                 }
 
@@ -293,6 +322,16 @@ class PrivacyDataFragment : PreferenceFragmentCompat() {
                 .setPositiveButton(android.R.string.ok, null)
                 .show()
         }
+    }
+
+    private fun showClipboardOptInDialog() {
+        AlertDialog
+            .Builder(requireContext())
+            .setTitle(R.string.clipboard_optin_title)
+            .setMessage(R.string.clipboard_optin_message)
+            .setPositiveButton(R.string.clipboard_optin_accept) { _, _ -> viewModel.setClipboardHistory(true) }
+            .setNegativeButton(R.string.clipboard_optin_decline, null)
+            .show()
     }
 
     private fun showConfirmDialog(title: String, message: String, onConfirm: () -> Unit) {

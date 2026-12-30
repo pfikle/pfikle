@@ -31,11 +31,24 @@ interface ClipboardDao {
     @Query("UPDATE clipboard_items SET is_pinned = :pinned WHERE id = :id")
     suspend fun updatePinned(id: Long, pinned: Boolean)
 
+    /**
+     * Unpins an item and restarts its expiry clock, so an item pinned long ago is not
+     * deleted the moment it is unpinned.
+     */
+    @Query("UPDATE clipboard_items SET is_pinned = 0, timestamp = :now WHERE id = :id")
+    suspend fun unpinAndTouch(id: Long, now: Long)
+
     @Query("DELETE FROM clipboard_items WHERE id = :id")
     suspend fun delete(id: Long)
 
     @Query("DELETE FROM clipboard_items WHERE is_pinned = 0")
     suspend fun deleteAllUnpinned()
+
+    @Query("DELETE FROM clipboard_items")
+    suspend fun deleteAll()
+
+    @Query("SELECT MIN(timestamp) FROM clipboard_items WHERE is_pinned = 0")
+    suspend fun getOldestUnpinnedTimestamp(): Long?
 
     @Query("SELECT COUNT(*) FROM clipboard_items WHERE is_pinned = 0")
     suspend fun getUnpinnedCount(): Int

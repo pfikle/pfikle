@@ -37,6 +37,17 @@ enum class CursorSpeed(val displayNameRes: Int, val sensitivityDp: Float) {
     VERY_FAST(R.string.cursor_speed_very_fast, 8f)
 }
 
+/**
+ * How long unpinned clipboard items are kept. Unpinned items are also deleted whenever the
+ * phone restarts, whatever this is set to. [maxAgeMs] is null when only a restart clears them.
+ */
+enum class ClipboardRetention(val displayNameRes: Int, val maxAgeMs: Long?) {
+    ONE_HOUR(R.string.clipboard_retention_one_hour, 60L * 60 * 1000),
+    ONE_DAY(R.string.clipboard_retention_one_day, 24L * 60 * 60 * 1000),
+    SEVEN_DAYS(R.string.clipboard_retention_seven_days, 7L * 24 * 60 * 60 * 1000),
+    RESTART_ONLY(R.string.clipboard_retention_restart_only, null)
+}
+
 enum class LongPressPunctuationMode(val displayNameRes: Int) {
     OFF(R.string.long_press_punctuation_off),
     SPACEBAR(R.string.long_press_punctuation_spacebar),
@@ -74,7 +85,8 @@ data class KeyboardSettings(
     val suggestionCount: Int = 3,
     val learnNewWords: Boolean = true,
     val clipboardEnabled: Boolean = true,
-    val clipboardConsentShown: Boolean = false,
+    val clipboardOptedIn: Boolean = false,
+    val clipboardRetention: ClipboardRetention = ClipboardRetention.ONE_HOUR,
     val activeLanguages: List<String> = listOf(DEFAULT_LANGUAGE),
     val primaryLanguage: String = DEFAULT_LANGUAGE,
     val primaryLayoutLanguage: String = DEFAULT_LANGUAGE,
@@ -113,10 +125,12 @@ data class KeyboardSettings(
         get() = learnNewWords
 
     /**
-     * Whether clipboard monitoring is fully active (enabled AND user consented).
+     * Whether clipboard history is recording. [clipboardEnabled] only offers the feature (it
+     * shows the clipboard badge); nothing is read from the clipboard until the user has
+     * explicitly opted in ([clipboardOptedIn]).
      */
     val isClipboardFullyActive: Boolean
-        get() = clipboardEnabled && clipboardConsentShown
+        get() = clipboardEnabled && clipboardOptedIn
 
     /** Returns 0 if suggestions are disabled. */
     val effectiveSuggestionCount: Int

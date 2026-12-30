@@ -52,7 +52,7 @@ These come from Urik and are unchanged unless [CHANGELOG.md](CHANGELOG.md) says 
 
 **Integration**
 - Inline autofill suggestions from password managers (Android 11+)
-- Clipboard history with encrypted storage (can be turned off)
+- Optional clipboard history: off until you opt in; encrypted on the device; unpinned items deleted after 1 hour by default and at every restart
 
 **Customization**
 - 15+ themes, including Material You dynamic colour (Android 12+)

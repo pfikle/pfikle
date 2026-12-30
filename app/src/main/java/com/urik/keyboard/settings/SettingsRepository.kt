@@ -46,7 +46,13 @@ constructor(
         val SUGGESTION_COUNT = intPreferencesKey("suggestion_count")
         val LEARN_NEW_WORDS = booleanPreferencesKey("learn_new_words")
         val CLIPBOARD_ENABLED = booleanPreferencesKey("clipboard_enabled")
-        val CLIPBOARD_CONSENT_SHOWN = booleanPreferencesKey("clipboard_consent_shown")
+
+        /**
+         * Explicit opt-in to clipboard history. Replaces the earlier "clipboard_consent_shown"
+         * key, whose screen only offered OK; that old value is deliberately not honoured.
+         */
+        val CLIPBOARD_OPTED_IN = booleanPreferencesKey("clipboard_opted_in")
+        val CLIPBOARD_RETENTION = stringPreferencesKey("clipboard_retention")
         val ACTIVE_LANGUAGES_LIST = stringPreferencesKey("active_languages_list")
         val PRIMARY_LANGUAGE = stringPreferencesKey("primary_language")
         val PRIMARY_LAYOUT_LANGUAGE = stringPreferencesKey("primary_layout_language")
@@ -101,7 +107,11 @@ constructor(
                     suggestionCount = preferences[PreferenceKeys.SUGGESTION_COUNT] ?: 3,
                     learnNewWords = preferences[PreferenceKeys.LEARN_NEW_WORDS] ?: true,
                     clipboardEnabled = preferences[PreferenceKeys.CLIPBOARD_ENABLED] ?: true,
-                    clipboardConsentShown = preferences[PreferenceKeys.CLIPBOARD_CONSENT_SHOWN] ?: false,
+                    clipboardOptedIn = preferences[PreferenceKeys.CLIPBOARD_OPTED_IN] ?: false,
+                    clipboardRetention =
+                    preferences[PreferenceKeys.CLIPBOARD_RETENTION]?.let { value ->
+                        ClipboardRetention.entries.firstOrNull { it.name == value }
+                    } ?: ClipboardRetention.ONE_HOUR,
                     activeLanguages = activeLanguages,
                     primaryLanguage = primaryLanguage,
                     primaryLayoutLanguage = primaryLayoutLanguage,
@@ -283,8 +293,27 @@ constructor(
         Result.failure(e)
     }
 
-    suspend fun updateClipboardConsentShown(shown: Boolean): Result<Unit> = try {
-        dataStore.edit { it[PreferenceKeys.CLIPBOARD_CONSENT_SHOWN] = shown }
+    /** Records the user's explicit choice on the clipboard history opt-in screen. */
+    suspend fun updateClipboardOptedIn(optedIn: Boolean): Result<Unit> = try {
+        dataStore.edit { it[PreferenceKeys.CLIPBOARD_OPTED_IN] = optedIn }
+        Result.success(Unit)
+    } catch (e: Exception) {
+        Result.failure(e)
+    }
+
+    /** Turns clipboard history on (opted in) or fully off, in one write. */
+    suspend fun setClipboardHistory(on: Boolean): Result<Unit> = try {
+        dataStore.edit {
+            it[PreferenceKeys.CLIPBOARD_ENABLED] = on
+            it[PreferenceKeys.CLIPBOARD_OPTED_IN] = on
+        }
+        Result.success(Unit)
+    } catch (e: Exception) {
+        Result.failure(e)
+    }
+
+    suspend fun updateClipboardRetention(retention: ClipboardRetention): Result<Unit> = try {
+        dataStore.edit { it[PreferenceKeys.CLIPBOARD_RETENTION] = retention.name }
         Result.success(Unit)
     } catch (e: Exception) {
         Result.failure(e)
@@ -588,7 +617,8 @@ constructor(
     }
 
     /**
-     * Exports all exportable preferences as a string map. Excludes [PreferenceKeys.CLIPBOARD_CONSENT_SHOWN].
+     * Exports all exportable preferences as a string map. Excludes [PreferenceKeys.CLIPBOARD_OPTED_IN]:
+     * opting in to clipboard history always needs an explicit choice on this device.
      * Set<String> values are joined with [EXPORT_SET_DELIMITER].
      */
     suspend fun exportPreferences(): Result<Map<String, String>> = try {
@@ -613,7 +643,7 @@ constructor(
 
     /**
      * Imports preferences from string map. Unknown keys are skipped. Only updates keys present
-     * in the map — does not clear absent keys. [PreferenceKeys.CLIPBOARD_CONSENT_SHOWN] is ignored.
+     * in the map — does not clear absent keys. [PreferenceKeys.CLIPBOARD_OPTED_IN] is never imported.
      */
     suspend fun importPreferences(prefs: Map<String, String>): Result<Unit> = try {
         val boolLookup = booleanExportKeys.associateBy { it.name }
@@ -699,6 +729,7 @@ constructor(
             PreferenceKeys.PRIMARY_LAYOUT_LANGUAGE,
             PreferenceKeys.LONG_PRESS_PUNCTUATION_MODE,
             PreferenceKeys.LONG_PRESS_DURATION,
+            PreferenceKeys.CLIPBOARD_RETENTION,
             PreferenceKeys.SPACE_BAR_SIZE,
             PreferenceKeys.KEYBOARD_THEME,
             PreferenceKeys.KEY_SIZE,

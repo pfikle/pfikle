@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.urik.keyboard.service.DictionaryBackupManager
 import com.urik.keyboard.service.SettingsBackupManager
+import com.urik.keyboard.settings.ClipboardRetention
 import com.urik.keyboard.settings.SettingsEvent
 import com.urik.keyboard.settings.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -29,13 +30,19 @@ constructor(
     private val _events = MutableSharedFlow<SettingsEvent>()
     val events: SharedFlow<SettingsEvent> = _events.asSharedFlow()
 
-    data class PrivacyDataUiState(val clipboardEnabled: Boolean = true)
+    data class PrivacyDataUiState(
+        val clipboardActive: Boolean = false,
+        val clipboardOptedIn: Boolean = false,
+        val clipboardRetention: ClipboardRetention = ClipboardRetention.ONE_HOUR
+    )
 
     val uiState: StateFlow<PrivacyDataUiState> =
         settingsRepository.settings
             .map { settings ->
                 PrivacyDataUiState(
-                    clipboardEnabled = settings.clipboardEnabled
+                    clipboardActive = settings.isClipboardFullyActive,
+                    clipboardOptedIn = settings.clipboardOptedIn,
+                    clipboardRetention = settings.clipboardRetention
                 )
             }.stateIn(
                 scope = viewModelScope,
@@ -43,10 +50,22 @@ constructor(
                 initialValue = PrivacyDataUiState()
             )
 
-    fun updateClipboardEnabled(enabled: Boolean) {
+    /**
+     * Turns clipboard history on (after the user accepted the opt-in) or fully off. Off also
+     * withdraws the opt-in, and the application then deletes the stored history.
+     */
+    fun setClipboardHistory(on: Boolean) {
         viewModelScope.launch {
             settingsRepository
-                .updateClipboardEnabled(enabled)
+                .setClipboardHistory(on)
+                .onFailure { _events.emit(SettingsEvent.Error.ClipboardToggleFailed) }
+        }
+    }
+
+    fun updateClipboardRetention(retention: ClipboardRetention) {
+        viewModelScope.launch {
+            settingsRepository
+                .updateClipboardRetention(retention)
                 .onFailure { _events.emit(SettingsEvent.Error.ClipboardToggleFailed) }
         }
     }

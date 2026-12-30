@@ -295,7 +295,7 @@ class PrivacyDataFragment : PreferenceFragmentCompat() {
 
     private fun exportErrorLog() {
         try {
-            val logFile = ErrorLogger.exportLog()
+            val logFile = ErrorLogger.exportLogForSharing(requireContext().cacheDir)
             val uri =
                 FileProvider.getUriForFile(
                     requireContext(),

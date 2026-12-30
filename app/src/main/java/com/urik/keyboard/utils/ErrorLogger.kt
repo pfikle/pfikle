@@ -35,6 +35,10 @@ import kotlinx.coroutines.launch
 object ErrorLogger {
     private const val LOG_FILE_NAME = "error_log.json"
     private const val FALLBACK_FILE_NAME = "error_log_fallback.txt"
+
+    /** Folder under the cache dir that the FileProvider exposes; must match `res/xml/file_paths.xml`. */
+    const val SHARE_DIR_NAME = "error_log_share"
+    private const val SHARE_FILE_NAME = "pfikle_error_log.json"
     private const val MAX_ENTRIES = 100
     private const val MAX_FILE_SIZE = 512_000
     private const val MAX_CONTEXT_VALUE_LENGTH = 200
@@ -152,6 +156,17 @@ object ErrorLogger {
     }
 
     fun exportLog(): File = logFile?.takeIf { it.exists() } ?: createEmptyLogFile()
+
+    /**
+     * Copies the log into its own share folder under [cacheDir] and returns the copy. Only that
+     * folder is exposed through the FileProvider, so sharing the log cannot expose other app files.
+     */
+    fun exportLogForSharing(cacheDir: File): File {
+        val shareDir = File(cacheDir, SHARE_DIR_NAME)
+        shareDir.mkdirs()
+        shareDir.listFiles()?.forEach { it.delete() }
+        return exportLog().copyTo(File(shareDir, SHARE_FILE_NAME), overwrite = true)
+    }
 
     /** Must be called before [init] in each test that uses ErrorLogger. */
     @androidx.annotation.VisibleForTesting

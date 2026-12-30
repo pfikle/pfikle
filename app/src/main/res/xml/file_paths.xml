@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
-    <files-path name="error_logs" path="." />
+    <!-- Only the error-log share folder (ErrorLogger.SHARE_DIR_NAME), not the app's other files. -->
+    <cache-path name="error_logs" path="error_log_share/" />
 </paths>

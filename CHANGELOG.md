@@ -18,6 +18,7 @@ Divergence point: Urik commit [`d096280`](https://github.com/urikdev/Urik/commit
 - **Copied passwords were saved in clipboard history** (2026-12-29). Password managers mark copied passwords and one-time codes as sensitive (Android 13+), but clipboard history stored them anyway. Clips marked sensitive are now skipped.
 - **Words typed in private and incognito fields were learned** (2026-12-29). Apps such as private browser tabs, and messaging apps with an "incognito keyboard" option, ask keyboards not to learn (`IME_FLAG_NO_PERSONALIZED_LEARNING`), but the flag was ignored. In those fields pfikle no longer stores learned words, word frequencies, next-word pairs or Japanese conversion choices; suggestions still work.
 - **pfikle asked Google Play Services for a newer emoji font at startup** (2026-12-29). Android's emoji library (EmojiCompat) starts itself automatically and requests a downloadable emoji font from the Google Play Services font provider where one is installed. That startup step is now removed, so pfikle makes no such request; emoji use the device's own fonts, and the emoji picker still hides emoji the device cannot draw.
+- **Sharing the error log exposed more files than needed** (2026-12-29). The file-sharing setup behind Settings → Privacy & Data → Export error log covered the app's whole private files folder, although only the error log was ever shared. The log is now copied into its own folder, and only that folder can be shared.
 
 ### Added
 

@@ -304,6 +304,8 @@ Your learned words are protected by:
 
 The keyboard has **no INTERNET permission**, so Android does not let it open network connections. This removes the most direct way data could leave your device. It is not on its own a complete guarantee, which is why the source code is public for anyone to audit.
 
+pfikle also does not ask other apps to fetch anything for it. Android's emoji library normally asks the Google Play Services font provider for a newer emoji font when an app starts; pfikle switches that off, so emoji are drawn with the fonts already on your device.
+
 ### Secure Field Detection
 
 The keyboard automatically detects password fields, PIN inputs, and email address fields. In these fields:

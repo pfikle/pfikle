@@ -13,9 +13,10 @@ import org.robolectric.RuntimeEnvironment
 class PunctuationLoaderTest {
     private lateinit var loader: PunctuationLoader
 
+    private val context get() = RuntimeEnvironment.getApplication()
+
     @Before
     fun setup() {
-        val context = RuntimeEnvironment.getApplication()
         val cacheMemoryManager = CacheMemoryManager(context)
         loader = PunctuationLoader(context, cacheMemoryManager)
     }
@@ -56,5 +57,25 @@ class PunctuationLoaderTest {
         assertTrue(defaults.contains(","))
         assertTrue(defaults.contains("?"))
         assertTrue(defaults.contains("!"))
+    }
+
+    @Test
+    fun `every dictionary language has its own punctuation file`() {
+        val languages = context.assets.list("dictionaries")!!
+            .filter { it.endsWith(".urik") }
+            .map { it.removeSuffix(".urik") }
+        val punctuationFiles = context.assets.list("punctuation")!!.toSet()
+
+        val missing = languages.filterNot { "$it.json" in punctuationFiles }
+
+        assertEquals(emptyList<String>(), missing)
+    }
+
+    @Test
+    fun `Slovak uses low and high quotation marks`() {
+        val result = loader.loadPunctuation("sk")
+
+        assertTrue(result.contains("\u201E"))
+        assertTrue(result.contains("\u201C"))
     }
 }

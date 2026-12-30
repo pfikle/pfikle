@@ -1437,7 +1437,9 @@ open class UrikInputMethodService :
                 val reading = inputState.displayBuffer
                 val rawSource = inputState.currentRawSuggestions
                     .firstOrNull { it.word.equals(suggestion, ignoreCase = true) }?.source
-                if (rawSource == "learned" || rawSource == "dictionary") {
+                if ((rawSource == "learned" || rawSource == "dictionary") &&
+                    !inputState.isPersonalizedLearningDisabled
+                ) {
                     scriptConverterRegistry.forLanguage(languageManager.currentLanguage.value)
                         ?.recordSelection(reading, suggestion)
                 }
@@ -1761,6 +1763,7 @@ open class UrikInputMethodService :
         inputState.currentInputAction = c.currentInputAction
         inputState.isUrlOrEmailField = c.isUrlOrEmailField
         inputState.isSuggestionsDisabled = c.isSuggestionsDisabled
+        inputState.isPersonalizedLearningDisabled = c.isPersonalizedLearningDisabled
     }
 
     override fun onFinishInput() {

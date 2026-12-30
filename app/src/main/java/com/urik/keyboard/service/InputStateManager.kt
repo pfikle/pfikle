@@ -116,6 +116,15 @@ class InputStateManager(
     var isSuggestionsDisabled: Boolean = false
         internal set
 
+    /**
+     * The app asked for no personalised learning (IME_FLAG_NO_PERSONALIZED_LEARNING), as
+     * private browser tabs and "incognito keyboard" options do. Nothing typed here may be
+     * written to learned words, word frequencies or other stored history.
+     */
+    @Volatile
+    var isPersonalizedLearningDisabled: Boolean = false
+        internal set
+
     @Volatile
     var currentInputAction: com.urik.keyboard.model.KeyboardKey.ActionType =
         com.urik.keyboard.model.KeyboardKey.ActionType.ENTER

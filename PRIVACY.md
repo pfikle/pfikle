@@ -307,6 +307,10 @@ The keyboard automatically detects password fields, PIN inputs, and email addres
 
 Number-only fields (e.g., OTP codes, calculators) use a direct-commit mode that also bypasses learning and suggestions.
 
+### Private and Incognito Fields
+
+Apps can ask keyboards not to learn from a field (Android's `IME_FLAG_NO_PERSONALIZED_LEARNING`). Private browser tabs and "incognito keyboard" options in messaging apps do this. In these fields, suggestions and autocorrect still work, but nothing you type is added to learned words, word frequencies, next-word predictions or Japanese conversion history. Whether a field carries this flag is up to the app.
+
 ## Data Retention
 
 ### Learned Words, Word Frequencies, and Bigram Predictions

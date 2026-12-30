@@ -13,7 +13,8 @@ data class FieldClassification(
     val isTerminalField: Boolean,
     val isUrlOrEmailField: Boolean,
     val currentInputAction: KeyboardKey.ActionType,
-    val isSuggestionsDisabled: Boolean = false
+    val isSuggestionsDisabled: Boolean = false,
+    val isPersonalizedLearningDisabled: Boolean = false
 )
 
 object InputFieldClassifier {
@@ -29,7 +30,9 @@ object InputFieldClassifier {
                 variation == EditorInfo.TYPE_TEXT_VARIATION_EMAIL_ADDRESS ||
                 variation == EditorInfo.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS,
             currentInputAction = ActionDetector.detectAction(info),
-            isSuggestionsDisabled = detectSuggestionsDisabled(inputType)
+            isSuggestionsDisabled = detectSuggestionsDisabled(inputType),
+            isPersonalizedLearningDisabled = info != null &&
+                info.imeOptions and EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING != 0
         )
     }
 

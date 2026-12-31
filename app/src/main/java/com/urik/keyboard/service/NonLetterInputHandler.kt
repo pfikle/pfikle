@@ -62,9 +62,13 @@ class NonLetterInputHandler(
                 inputState.lastAutocorrection = null
 
                 if (inputState.spellConfirmationState == SpellConfirmationState.AWAITING_CONFIRMATION) {
+                    // Punctuation after a paused word keeps the word as typed, without learning it,
+                    // and attaches directly ("teh," not "teh ,").
                     outputBridge.beginBatchEdit()
                     try {
-                        suggestionPipeline.confirmAndLearnWord(onCheckAutoCapitalization)
+                        outputBridge.clearSpellConfirmationState()
+                        outputBridge.finishComposingText()
+                        onCoordinateStateClear()
                         outputBridge.commitText(char, 1)
 
                         if (char.length == 1) {
@@ -113,10 +117,8 @@ class NonLetterInputHandler(
                                             outputBridge.setComposingText(corrected, 1)
                                         }
                                     }
-                                    suggestionPipeline.learnWordAndInvalidateCache(
-                                        inputState.displayBuffer,
-                                        InputMethod.TYPED
-                                    )
+                                    // Not learned: a misspelling followed by punctuation is not a
+                                    // request to add it to the dictionary.
                                     outputBridge.finishComposingText()
                                     outputBridge.commitText(char, 1)
 

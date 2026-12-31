@@ -2,6 +2,7 @@ package com.urik.keyboard.service
 
 import com.urik.keyboard.settings.KeyboardSettings
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import org.junit.After
@@ -11,6 +12,11 @@ import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
 import org.mockito.MockitoAnnotations
 import org.mockito.kotlin.any
+import org.mockito.kotlin.doReturn
+import org.mockito.kotlin.inOrder
+import org.mockito.kotlin.never
+import org.mockito.kotlin.stub
+import org.mockito.kotlin.verifyBlocking
 import org.mockito.kotlin.whenever
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -51,6 +57,7 @@ class NonLetterInputHandlerTest {
         mockTextInputProcessor = mock(TextInputProcessor::class.java)
         whenever(mockOutputBridge.safeGetTextBeforeCursor(any(), any())).thenReturn("")
         whenever(mockOutputBridge.safeGetTextAfterCursor(any(), any())).thenReturn("")
+        whenever(mockLanguageManager.currentLanguage).thenReturn(MutableStateFlow("en"))
         handler = NonLetterInputHandler(
             inputState = realInputState,
             outputBridge = mockOutputBridge,
@@ -102,5 +109,40 @@ class NonLetterInputHandlerTest {
         handler.handle(".")
         verify(mockOutputBridge).sendCharacter(".")
         verify(mockSuggestionPipeline, org.mockito.Mockito.never()).showBigramPredictions()
+    }
+
+    @Test
+    fun `punctuation after a paused word attaches without a space and does not learn`() {
+        realInputState.displayBuffer = "teh"
+        realInputState.spellConfirmationState = SpellConfirmationState.AWAITING_CONFIRMATION
+        realInputState.pendingWordForLearning = "teh"
+        whenever(mockOutputBridge.safeGetTextBeforeCursor(any(), any())).thenReturn("teh")
+
+        handler.handle(",")
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        inOrder(mockOutputBridge) {
+            verify(mockOutputBridge).clearSpellConfirmationState()
+            verify(mockOutputBridge).finishComposingText()
+            verify(mockOutputBridge).commitText(",", 1)
+        }
+        verify(mockOutputBridge, never()).commitText(" ", 1)
+        verify(mockOutputBridge, never()).commitText(" ")
+        verifyBlocking(mockSuggestionPipeline, never()) { confirmAndLearnWord(any()) }
+        verifyBlocking(mockSuggestionPipeline, never()) { learnWordAndInvalidateCache(any(), any()) }
+        assert(coordinateStateClearCalls.isNotEmpty())
+    }
+
+    @Test
+    fun `punctuation straight after a misspelled word does not learn it`() {
+        realInputState.displayBuffer = "teh"
+        whenever(mockOutputBridge.safeGetTextBeforeCursor(any(), any())).thenReturn("teh")
+        mockTextInputProcessor.stub { onBlocking { validateWord(any()) } doReturn false }
+
+        handler.handle(".")
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        verify(mockOutputBridge).commitText(".", 1)
+        verifyBlocking(mockSuggestionPipeline, never()) { learnWordAndInvalidateCache(any(), any()) }
     }
 }

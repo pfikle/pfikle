@@ -41,6 +41,14 @@ class LetterInputHandler(
                 }
             }
 
+            if (inputState.spellConfirmationState == SpellConfirmationState.AWAITING_CONFIRMATION) {
+                if (isCursorAtEndOfWord()) {
+                    finishPausedWordWithSpace()
+                } else {
+                    clearHighlightKeepingCursor()
+                }
+            }
+
             val fastPath = inputState.isComposingCursorAtExpectedEnd()
 
             if (!fastPath && inputState.displayBuffer.isNotEmpty()) {
@@ -50,10 +58,6 @@ class LetterInputHandler(
                 if (actualTextBefore.isEmpty() && actualTextAfter.isEmpty()) {
                     onCoordinateStateClear()
                 }
-            }
-
-            if (inputState.spellConfirmationState == SpellConfirmationState.AWAITING_CONFIRMATION) {
-                outputBridge.clearSpellConfirmationState()
             }
 
             inputState.postCommitReplacementState = null
@@ -182,6 +186,50 @@ class LetterInputHandler(
             )
             onCoordinateStateClear()
             outputBridge.commitText(char, 1)
+        }
+    }
+
+    /** True when the cursor sits right after the current word, not inside it. */
+    private fun isCursorAtEndOfWord(): Boolean {
+        val after = outputBridge.safeGetTextAfterCursor(1)
+        return after.isEmpty() || !after.first().isLetterOrDigit()
+    }
+
+    /**
+     * The user tapped inside a paused word to fix it. Removing the highlight rewrites the word,
+     * which moves the cursor to its end, so put the cursor back; otherwise the letter would be
+     * added at the end of the word instead of where the user tapped.
+     */
+    private fun clearHighlightKeepingCursor() {
+        val cursor = outputBridge.safeGetCursorPosition()
+        outputBridge.beginBatchEdit()
+        try {
+            outputBridge.clearSpellConfirmationState()
+            if (cursor >= 0) outputBridge.setSelection(cursor, cursor)
+        } finally {
+            outputBridge.endBatchEdit()
+        }
+    }
+
+    /**
+     * A letter typed after a word that paused as misspelled starts a new word: keep the paused
+     * word as typed, without learning it, and add the space the user meant to type. Without this
+     * the letter joined the paused word, so touch typists got run-together words.
+     */
+    private fun finishPausedWordWithSpace() {
+        outputBridge.beginBatchEdit()
+        try {
+            outputBridge.clearSpellConfirmationState()
+            outputBridge.finishComposingText()
+            outputBridge.commitText(" ", 1)
+
+            onCoordinateStateClear()
+            swipeSpaceManager.clearAutoSpaceFlag()
+
+            val textBefore = outputBridge.safeGetTextBeforeCursor(50)
+            onCheckAutoCapitalization(textBefore)
+        } finally {
+            outputBridge.endBatchEdit()
         }
     }
 }

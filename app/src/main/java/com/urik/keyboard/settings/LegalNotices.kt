@@ -61,6 +61,7 @@ object LegalNotices {
                 "Apache License 2.0"
             ),
             Component("Dagger Hilt", "The Dagger Authors", "https://github.com/google/dagger", "Apache License 2.0"),
+            Component("Guava", "The Guava Authors", "https://github.com/google/guava", "Apache License 2.0"),
             Component(
                 "Kotlin standard library, kotlinx.coroutines, kotlinx.serialization",
                 "JetBrains s.r.o. and Kotlin Programming Language contributors",

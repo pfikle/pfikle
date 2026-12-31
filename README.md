@@ -146,6 +146,6 @@ The pfikle. launcher icon is Copyright © 2026 pfikle contributors and is also l
 | Emoji keywords | [Unicode CLDR](https://github.com/unicode-org/cldr-json) | Unicode License v3 |
 | Encrypted database | [SQLCipher for Android](https://github.com/sqlcipher/sqlcipher-android), Zetetic LLC | BSD 3-Clause |
 | Icons | [Material Symbols](https://github.com/google/material-design-icons), Google | Apache 2.0 |
-| Libraries | AndroidX, Material Components, Dagger Hilt, Kotlin, kotlinx | Apache 2.0 |
+| Libraries | AndroidX, Material Components, Dagger Hilt, Guava, Kotlin, kotlinx | Apache 2.0 |
 
 Urik changed each dataset when building it into the app; NOTICE describes how.

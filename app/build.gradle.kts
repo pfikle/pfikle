@@ -57,18 +57,13 @@ android {
 
         // Release-like build with the local typing recorder compiled in (src/diagnostic).
         // Release and debug get a no-op recorder from their own source sets, so the
-        // recorder classes cannot exist in those APKs. Until the fork has its own release
-        // key, this is signed with the debug key so it installs over the debug build
-        // in place and keeps learned words.
+        // recorder classes cannot exist in those APKs. Always signed with the debug key,
+        // never the release key: a recorder build must never be installable as an update
+        // over a real release. It installs over a debug build in place and keeps learned words.
         create("diagnostic") {
             initWith(getByName("release"))
             versionNameSuffix = "-diag"
-            signingConfig =
-                if (System.getenv("RELEASE_KEYSTORE_PATH") != null) {
-                    signingConfigs.getByName("release")
-                } else {
-                    signingConfigs.getByName("debug")
-                }
+            signingConfig = signingConfigs.getByName("debug")
             matchingFallbacks += listOf("release")
         }
     }

@@ -115,6 +115,7 @@ Without signing configured, the release APK is unsigned (`app-release-unsigned.a
 
 - It exists only in `app/src/diagnostic/`. The `debug` and `release` builds contain an empty stand-in.
 - CI runs `scripts/verify-no-recorder.sh` on every release APK and fails the build if any trace of the recorder is present.
+- It is always signed with a developer's own debug key, never the pfikle release key, so it cannot be installed as an update over a published pfikle.
 - Even in the diagnostic build it is off until you switch it on in its own Diagnostics screen, and it switches itself off after 4 hours.
 - It never records password or other secure fields.
 - It keeps at most about 4 MB, in the app's private storage. Switching it off deletes the recording. The only way to get the file off the phone is the Export button, which saves it wherever you choose; the app has no network permission.

@@ -168,3 +168,10 @@ jobs:
           ./gradlew -q :app:dependencies --configuration releaseRuntimeClasspath > app/build/release-dependencies.txt
           APK=$(ls app/build/outputs/apk/release/app-release*.apk | head -1)
           python3 scripts/verify-privacy.py "$APK" --deps app/build/release-dependencies.txt
+
+      # Builds are reproducible: a local `./gradlew assembleRelease` of this commit should give
+      # the same unsigned APK. See docs/RELEASING.md.
+      - name: Report unsigned release APK checksum
+        run: |
+          echo "Commit: $GITHUB_SHA"
+          sha256sum app/build/outputs/apk/release/app-release-unsigned.apk

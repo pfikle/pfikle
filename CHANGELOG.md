@@ -44,6 +44,7 @@ Divergence point: Urik commit [`d096280`](https://github.com/urikdev/Urik/commit
 - New README, NOTICE (licence, modification notice, third-party attributions) and this changelog. Verbatim third-party licence texts added under `third_party/licenses/`.
 - Corrected the licence of the Japanese conversion data: Mozc's dictionary data is under the IPAdic/NAIST and ICOT terms, not Mozc's BSD licence, and those terms must accompany every copy.
 - CONTRIBUTING, SECURITY and PRIVACY updated for pfikle.
+- NOTICE, the in-app licence screen and the README now also credit Guava (Apache 2.0), which the AndroidX emoji picker brings into the app.
 
 ### Changed
 

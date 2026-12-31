@@ -92,8 +92,9 @@ Verbatim licence texts are in third_party/licenses/.
 6. Libraries under the Apache License 2.0
    AndroidX (AppCompat, Autofill, Biometric, Core, DataStore, Emoji2 Emoji
    Picker, Lifecycle, Preference, Room, SQLite, Window), Material Components
-   for Android, Dagger Hilt, the Kotlin standard library, kotlinx.coroutines
-   and kotlinx.serialization (third_party/licenses/Apache-2.0.txt).
+   for Android, Dagger Hilt, Guava (used by the AndroidX emoji picker), the
+   Kotlin standard library, kotlinx.coroutines and kotlinx.serialization
+   (third_party/licenses/Apache-2.0.txt).
 
 Build-time and test-only tools (Gradle, the Android Gradle Plugin, ktlint,
 detekt, Kover, JUnit, Mockito, Robolectric) are not distributed in the app.

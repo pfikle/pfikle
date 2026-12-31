@@ -58,7 +58,7 @@ Never commit the key, never put its password on a command line or in an environm
    scripts/sign-release.sh pfikle-v0.1.0-alpha /path/to/pfikle-release.p12 --expect <unsigned SHA-256 from the draft>
    ```
 
-   The script rebuilds from clean, runs both privacy checks, refuses to continue if the unsigned APK differs from GitHub's, signs it (`apksigner` asks for the password), checks the signature against `docs/release-signing-certificate.txt`, makes a source archive of the tag and writes `SHA256SUMS.txt`. Everything lands in `dist/<tag>/`. Delete your local copy of the key when it finishes.
+   The script rebuilds from clean, runs both privacy checks, refuses to continue if any file has Windows (CRLF) line endings on disk or if the unsigned APK differs from GitHub's, signs it (`apksigner` asks for the password), checks the signature against `docs/release-signing-certificate.txt`, makes a source archive of the tag and writes `SHA256SUMS.txt`. Everything lands in `dist/<tag>/`. Delete your local copy of the key when it finishes.
 
    If the checksums differ, do not sign. Find out why first: a difference means the two builds did not use exactly the same inputs.
 

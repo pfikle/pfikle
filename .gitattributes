@@ -1,0 +1,19 @@
+# Check out text files with LF line endings on every machine, whatever the
+# local git settings say. Files packed into the APK (assets, resources) must be
+# byte-identical everywhere, or a local build of a release tag will not match
+# the GitHub Actions build (see docs/RELEASING.md).
+* text=auto eol=lf
+
+# Windows batch file: kept exactly as committed (CRLF).
+gradlew.bat -text
+
+# Binary files: never convert.
+*.png binary
+*.webp binary
+*.jpg binary
+*.jar binary
+*.urik binary
+*.so binary
+*.p12 binary
+*.jks binary
+*.keystore binary

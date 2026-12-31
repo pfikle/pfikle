@@ -38,6 +38,10 @@ local.properties
 # Keystore
 *.jks
 *.keystore
+*.p12
+
+# Release files written by scripts/sign-release.sh
+/dist/
 key.properties
 
 # External native build

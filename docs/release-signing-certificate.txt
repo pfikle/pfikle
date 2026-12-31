@@ -1,0 +1,8 @@
+pfikle release signing certificate
+
+Every APK published by the pfikle project is signed with this certificate.
+Check a download with:  apksigner verify --print-certs <apk>
+The "Signer #1 certificate SHA-256 digest" must match the fingerprint below.
+
+Subject: CN=pfikle
+SHA-256: (not created yet; added when the release key is created, see docs/RELEASING.md)

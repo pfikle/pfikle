@@ -19,7 +19,7 @@ Everything needed to build, install and run the same app from source:
 
 - All Kotlin source code, resources and bundled assets (dictionaries, layouts, emoji data)
 - The Gradle build scripts, the Gradle wrapper and the dependency version catalog (`gradle/libs.versions.toml`)
-- `scripts/verify-no-recorder.sh`, `scripts/verify-privacy.py` and the CI workflows that build releases
+- `scripts/verify-no-recorder.sh`, `scripts/verify-privacy.py`, `scripts/sign-release.sh` and the CI workflows that build releases ([docs/RELEASING.md](RELEASING.md) describes the process)
 - The build instructions in the [README](../README.md)
 - [LICENSE](../LICENSE), [NOTICE](../NOTICE) and `third_party/licenses/`
 
@@ -46,7 +46,9 @@ The source for a version stays available for at least as long as we offer its AP
 - [ ] `./gradlew ktlintCheck detekt test assembleRelease` passes.
 - [ ] `scripts/verify-no-recorder.sh` passes on the release APK.
 - [ ] `scripts/verify-privacy.py` passes on the release APK with its dependency list.
-- [ ] The APK's package ID, version and signing certificate are what we intended.
+- [ ] The unsigned APK built locally matches the GitHub Actions build of the tag (`scripts/sign-release.sh --expect`).
+- [ ] The APK's package ID, version and signing certificate are what we intended; the certificate matches `docs/release-signing-certificate.txt`.
+- [ ] The signed APK installs as an update over the previous release and keeps its data.
 - [ ] The source archive is attached and opens cleanly.
 - [ ] NOTICE and `third_party/licenses/` are current for the dependencies in this release.
 - [ ] CHANGELOG.md has an entry for the version.

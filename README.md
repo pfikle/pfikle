@@ -101,7 +101,7 @@ Checks that CI runs before a change is merged:
 bash scripts/verify-no-recorder.sh app/build/outputs/apk/release/app-release-unsigned.apk
 ```
 
-Without signing configured, the release APK is unsigned (`app-release-unsigned.apk`). Release signing is read from the `RELEASE_KEYSTORE_PATH`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_ALIAS` and `RELEASE_KEY_PASSWORD` environment variables; never commit a keystore or password.
+The release APK is always built unsigned (`app-release-unsigned.apk`); sign your own copy with any key you like. Official releases are signed afterwards by the maintainer, and the release key never enters the build. See [docs/RELEASING.md](docs/RELEASING.md).
 
 ### Build types
 

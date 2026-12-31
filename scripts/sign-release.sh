@@ -49,6 +49,16 @@ git rev-parse -q --verify "refs/tags/$TAG" >/dev/null || fail "no such tag: $TAG
 [ -z "$(git status --porcelain --untracked-files=no)" ] || fail "working tree has changes; commit or stash them"
 [ "$(git rev-parse HEAD)" = "$(git rev-parse "$TAG^{commit}")" ] || fail "HEAD is not $TAG; run: git switch --detach $TAG"
 
+# A file git stores with LF but that sits on disk with CRLF looks unchanged to
+# git status, yet gets packed into the APK with CRLF, so the build cannot match
+# the GitHub Actions build. This happens if the repo was cloned before
+# .gitattributes existed, under core.autocrlf=true.
+CRLF_FILES="$(git ls-files --eol | grep -E '^i/lf +w/crlf' | sed 's/^[^\t]*\t//' || true)"
+if [ -n "$CRLF_FILES" ]; then
+    echo "$CRLF_FILES" | head -5 >&2
+    fail "$(echo "$CRLF_FILES" | wc -l) files have Windows (CRLF) line endings on disk; to fix, run: git rm -q --cached -r . && git reset -q --hard"
+fi
+
 # Android build tools (apksigner, zipalign).
 SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-${LOCALAPPDATA:-}/Android/Sdk}}"
 BUILD_TOOLS="$(ls -d "$SDK"/build-tools/*/ 2>/dev/null | sort -V | tail -1)"

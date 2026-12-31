@@ -7,7 +7,7 @@ Nothing here makes anything public until the last step, which is a deliberate cl
 ## Why it works this way
 
 - **The key stays off GitHub.** Anyone who has the release key can publish an update that every pfikle user's phone will accept. Keeping it out of CI secrets removes one place it could leak from.
-- **Builds are reproducible.** Building the same tag twice gives a byte-for-byte identical unsigned APK. That lets anyone check that a published APK was built from the published source, and it is what F-Droid needs to ship our signed APK instead of signing its own copy (see [F-Droid](#f-droid) below).
+- **Builds are reproducible.** Building the same tag twice gives a byte-for-byte identical unsigned APK. (The APK records the commit it was built from, so only builds of the same commit match.) That lets anyone check that a published APK was built from the published source, and it is what F-Droid needs to ship our signed APK instead of signing its own copy (see [F-Droid](#f-droid) below).
 - **Debug and diagnostic builds never use the release key.** The diagnostic build contains the typing recorder; it is always signed with a developer's debug key, so it can never install as an update over a release.
 
 ## One-time setup: the release key

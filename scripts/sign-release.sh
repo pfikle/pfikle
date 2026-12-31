@@ -67,6 +67,9 @@ sha256_of() {
     sha256sum "$1" | cut -d' ' -f1
 }
 
+OUT="dist/$TAG"
+rm -rf "$OUT"
+
 echo "== Building $TAG from a clean tree"
 ./gradlew --quiet clean assembleRelease
 UNSIGNED="app/build/outputs/apk/release/app-release-unsigned.apk"
@@ -88,13 +91,12 @@ fi
 
 "$ZIPALIGN" -c -P 16 4 "$UNSIGNED" >/dev/null || fail "unsigned APK is not zip-aligned"
 
-OUT="dist/$TAG"
-rm -rf "$OUT"
 mkdir -p "$OUT"
 SIGNED="$OUT/$TAG.apk"
 
 echo "== Signing with key '$KEY_ALIAS' (apksigner will ask for the password)"
-"$APKSIGNER" sign --ks "$KEYSTORE" --ks-key-alias "$KEY_ALIAS" --out "$SIGNED" "$UNSIGNED"
+"$APKSIGNER" sign --ks "$KEYSTORE" --ks-key-alias "$KEY_ALIAS" --v4-signing-enabled false \
+    --out "$SIGNED" "$UNSIGNED"
 
 echo "== Verifying the signature"
 CERTS="$("$APKSIGNER" verify --verbose --print-certs "$SIGNED")"

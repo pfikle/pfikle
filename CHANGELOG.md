@@ -6,7 +6,9 @@ pfikle release tags will use the prefix `pfikle-v` (for example `pfikle-v0.1.0-a
 
 ## Unreleased
 
-Nothing yet.
+### Changed
+
+- **Gradle updated from 9.5.1 to 9.9.4** (2026-12-31). The wrapper still pins the distribution's SHA-256, and the wrapper JAR matches Gradle's published checksum. The app built with 9.9.4 is byte-for-byte identical to the 0.1.0-alpha build.
 
 ## 0.1.0-alpha (2026-12-31)
 

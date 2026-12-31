@@ -6,6 +6,17 @@ pfikle release tags will use the prefix `pfikle-v` (for example `pfikle-v0.1.0-a
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.1.0-alpha (2026-12-31)
+
+First pfikle release (versionCode 1, tag `pfikle-v0.1.0-alpha`).
+
+**This is an alpha.** It works for daily typing, but it has been tested mainly on a single phone running GrapheneOS, and not yet on standard Android builds from phone makers. Expect rough edges, and keep another keyboard enabled. Known issues:
+
+- Swipe (gesture) typing often fails to find the intended word unless the path is drawn very precisely.
+- Switching languages is hard to discover: long-press Shift (or the language key on the Japanese layout) to switch.
+
 Divergence point: Urik commit [`d096280`](https://github.com/urikdev/Urik/commit/d096280c7e0d8b86d3b31e4ca433f44681b5c024) ("Update readme (#858)"), tagged `urik-base`. Urik's version at that point was `0.23.1-beta` (versionCode 64).
 
 ### Fixed

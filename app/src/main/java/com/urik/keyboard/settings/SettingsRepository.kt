@@ -578,18 +578,22 @@ constructor(
     }
 
     /**
-     * Irreversible. Clears all supported languages atomically within a single transaction.
+     * Irreversible. Clears learned words, word frequencies, word pairs and Japanese conversion
+     * choices for all languages in one transaction, discarding queued writes first.
      */
     suspend fun clearLearnedWords(): Result<Unit> = try {
+        // Drop queued writes first so nothing typed just before can be written back.
+        wordFrequencyRepository.discardPendingAndClearCache()
         database.withTransaction {
             val supportedLanguages = KeyboardSettings.SUPPORTED_LANGUAGES
             supportedLanguages.forEach { languageTag ->
                 database.learnedWordDao().clearLanguage(languageTag)
             }
             database.userWordFrequencyDao().clearAll()
+            database.userWordBigramDao().clearAll()
             database.userKanjiFrequencyDao().clearAll()
         }
-        wordFrequencyRepository.clearCache()
+        wordFrequencyRepository.discardPendingAndClearCache()
         cacheMemoryManager.forceCleanup()
         Result.success(Unit)
     } catch (e: Exception) {

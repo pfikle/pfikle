@@ -1,8 +1,10 @@
 # Privacy Policy
 
-**Last Updated:** December 23, 2026
+**Last Updated:** December 31, 2026
 
-This policy is adapted from Urik's privacy policy (effective October 18, 2025; last updated March 18, 2026). pfikle is a modified version of Urik and has not changed how the keyboard collects or stores data in builds released to users. (A developer-only `diagnostic` build can record typing events locally for debugging; it is never released, and its recorder is absent from release builds. See the README.) A full privacy review of pfikle is planned before its first release.
+This policy is adapted from Urik's privacy policy (effective October 18, 2025; last updated March 18, 2026). pfikle is a modified version of Urik. Compared with Urik, pfikle keeps less: clipboard history is off until you turn it on and is short-lived, clips marked sensitive are never saved, nothing is learned in private and incognito fields, and pfikle does not ask Google Play Services for an emoji font. [CHANGELOG.md](CHANGELOG.md) lists each change.
+
+A developer-only `diagnostic` build can record typing locally for debugging. It is never published, and its recorder is absent from release builds; the README explains exactly what it records.
 
 ## Introduction
 
@@ -50,7 +52,7 @@ pfikle installs as its own app (`org.pfikle.keyboard`), separate from Urik. It c
 
 **Encryption:** Your learned words are encrypted using AES-256 encryption. The encryption key is stored in the Android Keystore, a hardware-backed secure storage system. If your device has a lock screen (PIN, pattern, or biometric), the encryption key is protected by this lock screen. Without your device unlock, your learned words cannot be decrypted.
 
-**Fallback:** If your device does not have a lock screen configured, learned words are stored without encryption, and you will see a warning about this in the app.
+**Fallback:** If your device does not have a lock screen configured, pfikle's database is stored without encryption. That database holds everything this policy describes as encrypted: learned words, word frequencies, word pairs, Japanese conversion choices, clipboard history and custom key mappings. Settings → Privacy & Data shows a warning when this is the case.
 
 **Viewing Learned Words:** You can view all learned words in Settings → Privacy & Data → Manage Learned Words. If your device has a lock screen configured, you will be prompted to authenticate (PIN, pattern, password, or biometric) before the list is shown. This prevents unauthorized access to your personal vocabulary.
 
@@ -106,6 +108,21 @@ pfikle installs as its own app (`org.pfikle.keyboard`), separate from Urik. It c
 
 **Encryption:** Same AES-256 encryption as learned words. Protected by Android Keystore and device lock screen.
 
+### 1C. Japanese Conversion Choices (Encrypted)
+
+**What:** When you type Japanese, the kanji you choose for each reading.
+
+**Purpose:** To offer your usual choice first next time.
+
+**Storage:** The same encrypted local database as learned words.
+
+**Details Stored:**
+- Reading (kana) and the kanji you chose
+- How often you chose it
+- Timestamp (last used)
+
+**Data Persistence:** Not included in dictionary exports. Deleted by Settings → Privacy & Data → Clear Learned Words, and on uninstall. Not recorded in private and incognito fields.
+
 ### 2. Clipboard History (Encrypted)
 
 **What:** Text content copied to your device's system clipboard from any app.
@@ -157,7 +174,6 @@ pfikle installs as its own app (`org.pfikle.keyboard`), separate from Urik. It c
 - **Delete all unpinned items:** Tap "Delete All" button in Recent tab
 - **Choose how long unpinned items are kept:** Settings → Privacy & Data → Delete unpinned clipboard items
 - **Turn clipboard history off (deletes it all):** Settings → Privacy & Data → Clipboard History (toggle off)
-- **Clear all clipboard data:** Settings → Privacy & Data → Clear All Data
 
 **Important:** Once turned on, clipboard history keeps text you copy in any app, which can include credit card numbers, addresses or private messages. Passwords and codes that a password manager marks as sensitive are skipped on Android 13 and later; other apps and older Android versions may not mark them, and pfikle cannot recognise sensitive text on its own. Anyone using your unlocked phone can open the history from the keyboard.
 
@@ -224,7 +240,6 @@ pfikle installs as its own app (`org.pfikle.keyboard`), separate from Urik. It c
 - **Edit mappings:** Settings → Layout & Input → Customize Keys
 - **Remove individual mappings:** Tap key → Remove
 - **Reset all mappings:** Settings → Layout & Input → Customize Keys → Reset All
-- **Clear all data:** Settings → Privacy & Data → Clear All Data
 - Uninstall app: Automatically deletes all mappings
 
 ### 6. Error Logs (Local Only)
@@ -240,8 +255,10 @@ pfikle installs as its own app (`org.pfikle.keyboard`), separate from Urik. It c
 - Sanitized context metadata (no user data, values truncated to 200 characters)
 
 **What We Don't Log:**
-- User input or typed text
+- User input or typed text: pfikle's own error messages never include it, and context fields that could hold text (such as the word or input) are removed before saving
 - Personal information
+
+Error messages that come from Android or from libraries are saved as they are. They are not expected to contain typed text, but you can read the file before sharing it.
 
 **Storage:** Local JSON file on your device (`error_log.json`), maximum 100 entries or 500KB.
 
@@ -258,7 +275,8 @@ pfikle installs as its own app (`org.pfikle.keyboard`), separate from Urik. It c
 - Dictionary lookup cache (LRU cache, max 1000 entries)
 - User word frequency cache (LRU cache, max 2000 entries)
 - Bigram prediction cache (LRU cache, max 100 entries)
-- Learned word hot buffer (LRU cache, max 100 entries)
+- Learned words cache (LRU cache, max 100 entries)
+- Learned word frequency buffer (max 1000 entries)
 - Preloaded top bigrams (in-memory map, cleared on language switch)
 
 **Lifecycle:** Automatically cleared when:
@@ -306,6 +324,10 @@ The keyboard has **no INTERNET permission**, so Android does not let it open net
 
 pfikle also does not ask other apps to fetch anything for it. Android's emoji library normally asks the Google Play Services font provider for a newer emoji font when an app starts; pfikle switches that off, so emoji are drawn with the fonts already on your device.
 
+### Backups
+
+pfikle opts out of Android's cloud backup and device-to-device transfer: none of its data is included in either. To move learned words or settings to a new phone, use Export and Import in Settings → Privacy & Data; exported files are not encrypted.
+
 ### Secure Field Detection
 
 The keyboard automatically detects password fields, PIN inputs, and email address fields. In these fields:
@@ -324,14 +346,14 @@ Apps can ask keyboards not to learn from a field (Android's `IME_FLAG_NO_PERSONA
 ## Data Retention
 
 ### Learned Words, Word Frequencies, and Bigram Predictions
-- **Retention:** Word frequency and bigram entries unused for 30 days are automatically pruned. Maximum limits are enforced (10,000 frequency entries and 50,000 bigram entries per language). Learned words are retained indefinitely until you manually delete them or uninstall the app.
+- **Retention:** Word frequency and bigram entries that were used only once and not again for 30 days are automatically pruned, and maximum limits are enforced (10,000 frequency entries and 50,000 bigram entries). Learned words are kept until you delete them or uninstall the app; the only exception is when the phone's storage is full, when words used only once and not in 30 days may be removed to make room.
 - **Management Options:**
     - View and manage individual learned words: Settings → Privacy & Data → Manage Learned Words (authentication required if device lock screen is set)
     - Delete individual learned words: Settings → Privacy & Data → Manage Learned Words → tap delete icon (removes the word from all tables: learned words, word frequencies, and bigram predictions)
     - Delete all learned words: Settings → Privacy & Data → Manage Learned Words → Delete All (removes all learned words, word frequencies, and bigram predictions)
     - Export dictionary: Settings → Privacy & Data → Export Dictionary (exports `learned_words` table only; word frequencies and bigrams remain local)
     - Import dictionary: Settings → Privacy & Data → Import Dictionary
-    - Clear all learned words: Settings → Privacy & Data → Clear Learned Words (also clears frequency and bigram data)
+    - Clear all learned words: Settings → Privacy & Data → Clear Learned Words (also clears word frequencies and Japanese conversion choices; word pairs too from version 0.1.1. In 0.1.0-alpha, use Manage Learned Words → Delete All to remove word pairs)
     - Reset settings to defaults: Settings → Privacy & Data → Reset to Defaults
     - Uninstall app: Automatically deletes all data (learned words, frequencies, and bigrams)
 
@@ -341,7 +363,6 @@ Apps can ask keyboards not to learn from a field (Android's `IME_FLAG_NO_PERSONA
     - Delete individual items: Long-press symbols key → tap × button
     - Delete all unpinned items: Long-press symbols key → Recent tab → Delete All
     - Turn off clipboard history (deletes it all): Settings → Privacy & Data → Clipboard History (toggle off)
-    - Clear all clipboard data: Settings → Privacy & Data → Clear All Data
     - Uninstall app: Automatically deletes all data
 
 ### Recent Emoji Selections
@@ -358,7 +379,6 @@ Apps can ask keyboards not to learn from a field (Android's `IME_FLAG_NO_PERSONA
 - **Deletion Options:**
     - Remove individual mappings: Settings → Layout & Input → Customize Keys → tap key → Remove
     - Reset all mappings: Settings → Layout & Input → Customize Keys → Reset All
-    - Clear all data: Settings → Privacy & Data → Clear All Data
     - Uninstall app: Automatically deletes all data
 
 ### Error Logs
@@ -373,6 +393,7 @@ When you uninstall pfikle, Android automatically deletes:
 - All learned words (encrypted database)
 - All word frequency data (encrypted database)
 - All bigram prediction data (encrypted database)
+- All Japanese conversion choices (encrypted database)
 - All clipboard history (encrypted database)
 - All custom key mappings (encrypted database)
 - All recent emoji selections
@@ -391,7 +412,7 @@ You have the right to:
     - View learned words: Settings → Privacy & Data → Manage Learned Words (authentication required if device lock screen is set)
     - View clipboard history: Long-press symbols key on keyboard
     - View custom key mappings: Settings → Layout & Input → Customize Keys
-    - View error logs: Settings → Privacy & Data → Export Error Logs
+    - View error logs: Settings → Privacy & Data → Export Error Log
     - Export learned words: Settings → Privacy & Data → Export Dictionary
     - Your learned words, word frequencies, bigram predictions, clipboard history, and custom key mappings are stored locally on your device in an encrypted database
     - **Note:** Word frequency counters and bigram prediction data are used internally for suggestion ranking and cannot be viewed directly through the UI
@@ -403,8 +424,8 @@ You have the right to:
     - Clear specific clipboard items: Long-press symbols key → tap × button
     - Clear all clipboard unpinned items: Long-press symbols key → Recent tab → Delete All
     - Reset custom key mappings: Settings → Layout & Input → Customize Keys → Reset All
-    - Clear all learned words: Settings → Privacy & Data → Clear Learned Words (also clears word frequencies and bigram predictions)
-    - Clear all data (includes learned words, frequencies, bigrams, clipboard, and mappings): Settings → Privacy & Data → Clear All Data
+    - Clear all learned words: Settings → Privacy & Data → Clear Learned Words (also clears word frequencies and Japanese conversion choices, and word pairs from version 0.1.1)
+    - Turn off clipboard history to delete all of it, pinned items included: Settings → Privacy & Data → Clipboard History
     - Uninstall the app to delete everything
 
 3. **Rectify Your Data**
@@ -421,8 +442,8 @@ You have the right to:
 
 5. **Withdraw Consent**
     - Turn off clipboard history (also deletes it): Settings → Privacy & Data → Clipboard History (toggle off)
-    - Disable word learning: Settings → Typing Behavior → Disable "Learn Words"
-    - Disable spell check: Settings → Typing Behavior → Disable "Spell Check"
+    - Disable word learning: Settings → Auto-Correct Settings → turn off "Learn New Words"
+    - Disable spell check: Settings → Auto-Correct Settings → turn off "Spell Check"
 
 6. **Lodge a Complaint**
     - EU residents: Contact your national data protection authority
@@ -504,8 +525,7 @@ We may update this privacy policy from time to time to reflect changes in:
 
 **How We Notify You:**
 - Updated "Last Updated" date at the top of this document
-- Notification in app release notes on GitHub
-- For material changes: In-app notification on first launch after update
+- A note in the release notes on GitHub for the release that includes the change
 
 **Your Continued Use:** By continuing to use pfikle after changes take effect, you accept the updated privacy policy.
 
@@ -544,7 +564,7 @@ For privacy questions, data requests, or concerns:
 **GitHub Issues:** https://github.com/pfikle/pfikle/issues
 **Security problems:** report privately as described in [SECURITY.md](SECURITY.md)
 
-We will respond to privacy inquiries within 30 days.
+pfikle is maintained by volunteers; we answer privacy questions as soon as we can.
 
 ---
 

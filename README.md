@@ -13,11 +13,25 @@ pfikle is a privacy-focused Android keyboard with swipe typing, spell checking, 
 
 ## Status
 
-pfikle is **pre-release**. There are no pfikle releases yet; the first will be labelled alpha. Until then:
+pfikle is in **alpha**. The first release, [0.1.0-alpha](https://github.com/pfikle/pfikle/releases/tag/pfikle-v0.1.0-alpha), works for daily typing, but it has been tested mainly on a single phone running GrapheneOS and not yet on standard Android builds from phone makers. Expect rough edges, and keep another keyboard enabled.
 
 - pfikle's application ID is **`org.pfikle.keyboard`**. It installs alongside Urik (`com.urik.keyboard`) and appears separately in Android's keyboard list.
 - pfikle does not take over Urik's data. To bring your learned words or settings across, use Export in Urik (Settings → Privacy & Data) and Import in pfikle.
 - Releases published by Urik are Urik's, not pfikle's.
+
+## Installing
+
+pfikle is published on [GitHub Releases](https://github.com/pfikle/pfikle/releases). It is not on Google Play or F-Droid yet.
+
+**Directly:** download `pfikle-v<version>.apk` from the release and open it on your phone. Android asks you to allow installs from the app you opened it with (your browser or file manager).
+
+**With [Obtainium](https://github.com/ImranR98/Obtainium)**, which checks for updates for you: add an app with the source URL `https://github.com/pfikle/pfikle`. pfikle's releases are currently marked as pre-releases, so turn on **Include prereleases** for it.
+
+**Then switch it on:** Android Settings → System → Keyboard → On-screen keyboard → turn on **pfikle.**, and choose it as your keyboard. Android shows a standard warning that a keyboard can collect what you type; that warning appears for every third-party keyboard.
+
+**Check that your copy is genuine** (optional): each release lists the SHA-256 of the APK, and every official APK is signed with the certificate in [docs/release-signing-certificate.txt](docs/release-signing-certificate.txt). Updates only install over a copy signed with the same certificate.
+
+Installing apps from outside an app store depends on your phone. Some phones show extra warnings or restrict it, and the rules vary by manufacturer and Android version, so we can't promise that pfikle installs on every device.
 
 ## Principles
 
@@ -63,21 +77,23 @@ These come from Urik and are unchanged unless [CHANGELOG.md](CHANGELOG.md) says 
 - No `INTERNET` permission
 - Encrypted local storage (SQLCipher, AES-256, key held in the Android Keystore)
 - No learning, suggestions or caching in password fields
+- No learning in private and incognito fields (when the app asks keyboards not to learn)
+- Excluded from Android cloud backup and device-to-device transfer
 - Learned words can be exported and imported; word-pair and frequency data never leave the device
 
 [PRIVACY.md](PRIVACY.md) describes exactly what is stored and how to delete it.
 
 ## What pfikle has changed so far
 
-pfikle diverges from Urik at commit [`d096280`](https://github.com/urikdev/Urik/commit/d096280c7e0d8b86d3b31e4ca433f44681b5c024), tagged `urik-base`. Changes since then:
+pfikle diverges from Urik at commit [`d096280`](https://github.com/urikdev/Urik/commit/d096280c7e0d8b86d3b31e4ca433f44681b5c024), tagged `urik-base` (Urik 0.23.1-beta). The main changes since then:
 
-- **Password-manager suggestions now appear and can be tapped.** Inline autofill suggestions were inflated at a fixed size that ignored each suggestion's size limits, and added with a layout that collapsed them to zero width.
-- **Typing no longer freezes on long or fast-typed words.** Suggestion lookups now wait 150 ms instead of 10 ms, superseded lookups stop early, and a redundant extra search was removed. The worst case measured fell from about 7.8 s to 0.4 s.
-- **The password-manager strip comes back when you empty a field.** Previously it stayed hidden after you typed and then deleted everything.
-- **A crash when the suggestion bar was rebuilt is fixed.**
+- **Privacy:** clipboard history is opt-in and short-lived (1 hour by default, and cleared at every restart); clips that password managers mark as sensitive are never saved; nothing is learned in private and incognito fields; pfikle no longer asks Google Play Services for an emoji font; the error log is shared from its own folder only.
+- **Typing:** faster word suggestions without multi-second freezes; spaces are no longer lost after a word paused as misspelled, and such words are no longer learned by accident.
+- **Password managers:** inline autofill suggestions now appear and can be tapped, and come back when you empty a field.
+- **Releases:** reproducible builds, signed by the maintainer outside CI, with a privacy check on every release APK.
 - **A diagnostic build for developers**; see below.
 
-[CHANGELOG.md](CHANGELOG.md) has the details.
+[CHANGELOG.md](CHANGELOG.md) lists every change.
 
 ## Building from source
 
@@ -99,6 +115,8 @@ Checks that CI runs before a change is merged:
 ./gradlew ktlintCheck detekt test
 ./gradlew assembleRelease
 bash scripts/verify-no-recorder.sh app/build/outputs/apk/release/app-release-unsigned.apk
+./gradlew -q :app:dependencies --configuration releaseRuntimeClasspath > app/build/release-dependencies.txt
+python3 scripts/verify-privacy.py app/build/outputs/apk/release/app-release-unsigned.apk --deps app/build/release-dependencies.txt
 ```
 
 The release APK is always built unsigned (`app-release-unsigned.apk`); sign your own copy with any key you like. Official releases are signed afterwards by the maintainer, and the release key never enters the build. See [docs/RELEASING.md](docs/RELEASING.md).
@@ -111,18 +129,21 @@ The release APK is always built unsigned (`app-release-unsigned.apk`); sign your
 | `release` | What gets published. Minified with R8. |
 | `diagnostic` | Developer testing only. Includes the typing recorder below. Never published. |
 
-**About the diagnostic typing recorder.** Some bugs only happen with real typing on a real phone. The `diagnostic` build contains a recorder that writes the keyboard's input events to a file on the device so a developer can replay what happened. It is built so it cannot reach normal users:
+**About the diagnostic typing recorder.** Some bugs only happen with real typing on a real phone. The `diagnostic` build contains a recorder that writes what the keyboard does to a file on the device, so a developer can replay what happened. **Because it records the text being typed, it is built so it cannot reach normal users:**
 
+- **What it records:** each edit the keyboard sends to the app (the text committed or being composed, and cursor moves), plus up to 20 characters before and after the cursor after each edit. That can include anything typed, and text already in the field, while it is on.
 - It exists only in `app/src/diagnostic/`. The `debug` and `release` builds contain an empty stand-in.
 - CI runs `scripts/verify-no-recorder.sh` on every release APK and fails the build if any trace of the recorder is present.
 - It is always signed with a developer's own debug key, never the pfikle release key, so it cannot be installed as an update over a published pfikle.
-- Even in the diagnostic build it is off until you switch it on in its own Diagnostics screen, and it switches itself off after 4 hours.
+- Even in the diagnostic build it is off until you switch it on in its own Diagnostics screen.
 - It never records password or other secure fields.
-- It keeps at most about 4 MB, in the app's private storage. Switching it off deletes the recording. The only way to get the file off the phone is the Export button, which saves it wherever you choose; the app has no network permission.
+- It keeps at most about 4 MB, in the app's private storage. After 4 hours it stops recording by itself but keeps the file so you can still export it; switching it off yourself deletes the recording. The only way to get the file off the phone is the Export button, which saves it wherever you choose; the app has no network permission.
 
 ## Known limitations
 
-- No pfikle releases, signing key or F-Droid listing yet.
+- Alpha: tested mainly on GrapheneOS so far; not yet on standard Android builds from phone makers.
+- Switching languages is hard to discover: long-press Shift (or the language key on the Japanese layout) to switch.
+- Not on F-Droid or Google Play yet.
 - Store descriptions exist in English only.
 - Internal names that users don't see (the Kotlin package `com.urik.keyboard`, the `.urik` dictionary format) are kept from Urik.
 

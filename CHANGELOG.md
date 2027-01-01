@@ -6,6 +6,10 @@ pfikle release tags will use the prefix `pfikle-v` (for example `pfikle-v0.1.0-a
 
 ## Unreleased
 
+### Fixed
+
+- **"Clear Learned Words" left next-word predictions behind** (2026-12-31, inherited from Urik). Settings → Privacy & Data → Clear Learned Words deleted learned words and word frequencies but kept the word pairs used for next-word prediction, and could write back the last few words typed just before. It now deletes the word pairs too and discards anything still queued. (Manage Learned Words → Delete All already deleted word pairs.)
+
 ### Changed
 
 - **Release workflow action updated to run on Node 24** (2026-12-31). `softprops/action-gh-release` moves from v2.6.2 to v3.1.1 (still pinned to its exact commit); GitHub is retiring the Node 20 runtime it used. No change to what the workflow does.

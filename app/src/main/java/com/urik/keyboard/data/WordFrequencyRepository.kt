@@ -229,6 +229,22 @@ constructor(
             }
         }
 
+    /**
+     * For "clear learned words": drops queued frequency and word-pair writes instead of
+     * flushing them (clearCache() flushes, which would write them back after the clear),
+     * then empties the in-memory caches.
+     */
+    fun discardPendingAndClearCache() {
+        frequencyFlushJob?.cancel()
+        bigramFlushJob?.cancel()
+        pendingFrequencyUpdates.clear()
+        pendingBigramUpdates.clear()
+
+        frequencyCache.invalidateAll()
+        bigramCache.invalidateAll()
+        topBigramsCache.clear()
+    }
+
     fun clearCache() {
         frequencyFlushJob?.cancel()
         bigramFlushJob?.cancel()

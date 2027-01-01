@@ -10,6 +10,10 @@ pfikle release tags will use the prefix `pfikle-v` (for example `pfikle-v0.1.0-a
 
 - **"Clear Learned Words" left next-word predictions behind** (2026-12-31, inherited from Urik). Settings → Privacy & Data → Clear Learned Words deleted learned words and word frequencies but kept the word pairs used for next-word prediction, and could write back the last few words typed just before. It now deletes the word pairs too and discards anything still queued. (Manage Learned Words → Delete All already deleted word pairs.)
 
+### Documentation
+
+- **Pre-public review of README, PRIVACY, SECURITY and the bug report template** (2026-12-31). PRIVACY now matches the app: it no longer mentions a "Clear All Data" button that doesn't exist, gives the right settings paths, explains that without a lock screen the whole database is unencrypted (clipboard included), describes pruning accurately, adds Japanese conversion choices and backups, and drops a promised in-app notice that doesn't exist. The README adds install instructions (direct and Obtainium) and says plainly what the diagnostic recorder records. SECURITY names the supported release and the signing certificate. Response times are now best effort.
+
 ### Changed
 
 - **Release workflow action updated to run on Node 24** (2026-12-31). `softprops/action-gh-release` moves from v2.6.2 to v3.1.1 (still pinned to its exact commit); GitHub is retiring the Node 20 runtime it used. No change to what the workflow does.

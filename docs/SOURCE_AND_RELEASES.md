@@ -1,10 +1,10 @@
 # Corresponding source for pfikle releases
 
-pfikle is licensed under GPL-3.0-only. Section 6 of the GPL says that anyone who distributes the app in binary form (an APK) must also make the matching source code available. This page says how pfikle does that. It applies from the first pfikle release; there are no releases yet.
+pfikle is licensed under GPL-3.0-only. Section 6 of the GPL says that anyone who distributes the app in binary form (an APK) must also make the matching source code available. This page says how pfikle does that. It applies to every pfikle release, starting with 0.1.0-alpha.
 
 ## What we publish for every release
 
-Every APK we distribute will be built from a tag in the public repository, and the GitHub release page for that tag will offer:
+Every APK we distribute is built from a tag in the public repository, and the GitHub release page for that tag offers:
 
 1. **The APK** and its SHA-256 checksum.
 2. **The tag**, named `pfikle-v<version>` (for example `pfikle-v0.1.0-alpha`). It points at the exact commit the APK was built from.
